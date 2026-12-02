@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Rukaya_Gun_RocketTurret</defName>
+    <label>turret rocket pod</label>
+    <!-- 中文：炮塔火箭巢 -->
+    <description>An aircraft rocket pod fitted to an unmanned ground mount. When powered, the turret automatically fires salvos of high-explosive rockets at enemies in sight. It must be resupplied with chemfuel and may explode when damaged.</description>
+    <!-- 中文翻译：安装在无人地面炮座上的航空火箭巢。炮塔通电后会自动向视线内的敌人齐射高爆火箭弹。需要补充化合燃料，受损时可能殉爆。 -->
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_RocketTurret/Rukaya_RocketTurret</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.28</AccuracyTouch>
+      <AccuracyShort>0.72</AccuracyShort>
+      <AccuracyMedium>0.66</AccuracyMedium>
+      <AccuracyLong>0.50</AccuracyLong>
+      <RangedWeapon_Cooldown>12</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>40</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>Rukaya_Projectile_RocketTurret</defaultProjectile>
+        <range>33.9</range>
+        <minRange>8</minRange>
+        <requireLineOfSight>true</requireLineOfSight>
+        <consumeFuelPerShot>1</consumeFuelPerShot>
+        <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+        <burstShotCount>8</burstShotCount>
+        <forcedMissRadius>5.25</forcedMissRadius>
+        <forcedMissEvenDispersal>true</forcedMissEvenDispersal>
+        <ai_AvoidFriendlyFireRadius>7.65</ai_AvoidFriendlyFireRadius>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>Rukaya_Projectile_RocketTurret</defName>
+    <label>turret rocket</label>
+    <!-- 中文：炮塔火箭弹 -->
+    <thingClass>RukayaRace.Projectiles.Projectile_RukayaRocket</thingClass>
+    <graphicData>
+      <texPath>Rukaya/Weapon/Rukaya_Rocket_Projectile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>24</damageAmountBase>
+      <explosionRadius>2.4</explosionRadius>
+      <speed>42</speed>
+      <arcHeightFactor>0.4</arcHeightFactor>
+    </projectile>
+  </ThingDef>
+</Defs>

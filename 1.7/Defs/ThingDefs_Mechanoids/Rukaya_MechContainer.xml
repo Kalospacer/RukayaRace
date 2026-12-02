@@ -39,7 +39,19 @@
         </li>
       </lifeStageAges>
     </race>
-    <tools Inherit="False" />
+    <tools Inherit="False">
+      <li>
+        <label>ram plate</label>
+        <!-- 中文：撞角挡板 -->
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>3</cooldownTime>
+        <linkedBodyPartsGroup>Rukaya_TurretMount</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
     <modExtensions>
       <li Class="RukayaRace.Trade.RukayaTransportExtension">
         <caravanCapacity>300</caravanCapacity>

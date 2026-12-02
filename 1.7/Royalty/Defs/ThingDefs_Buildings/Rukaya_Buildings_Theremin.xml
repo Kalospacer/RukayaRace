@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="MusicalInstrumentBase">
+    <defName>Rukaya_Theremin</defName>
+    <label>theremin</label>
+    <!-- 中文：特雷门琴 -->
+    <description>An electronic musical instrument played without physical contact, using the movement of the musician's hands to control its pitch and volume. Requires power to play.</description>
+    <!-- 中文翻译：一种无需身体接触即可演奏的电子乐器，演奏者通过移动双手控制音高和音量。演奏时需要通电。 -->
+    <size>(1,1)</size>
+    <pathCost>30</pathCost>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker Inherit="False" IsNull="True" />
+    <soundPlayInstrument>Rukaya_Theremin_Play</soundPlayInstrument>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>8</Mass>
+      <JoyGainFactor>1</JoyGainFactor>
+      <Beauty>5</Beauty>
+    </statBases>
+    <building>
+      <instrumentRange>12</instrumentRange>
+      <joyKind>HighCulture</joyKind>
+    </building>
+    <uiIconScale>0.8</uiIconScale>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_Theremin/Rukaya_Theremin</texPath>
+      <drawSize>(2,2)</drawSize>
+      <drawOffset>(0,0,0.6)</drawOffset>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawRotated>false</drawRotated>
+      <allowFlip>false</allowFlip>
+      <shadowData>
+        <volume>(0.5,0.5,0.2)</volume>
+        <offset>(0,0,-0.12)</offset>
+      </shadowData>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>50</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
+</Defs>

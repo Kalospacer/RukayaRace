@@ -184,7 +184,7 @@
       <li Class="CompProperties_Spawner">
         <requiresPower>true</requiresPower>
         <thingToSpawn>Rukaya_ActiveMatterContainer</thingToSpawn>
-        <spawnCount>10</spawnCount>
+        <spawnCount>30</spawnCount>
         <spawnIntervalRange>
           <min>15000</min>
           <max>15000</max>

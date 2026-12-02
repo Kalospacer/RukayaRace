@@ -46,7 +46,8 @@ namespace RukayaRace.Apparel
 
         public static void Postfix(PawnRenderNode node, PawnDrawParms parms, ref bool __result)
         {
-            if (!__result || node?.apparel == null || parms.pawn?.apparel == null)
+            if (!__result || RukayaRaceMod.Settings?.hideInnerApparelUnderArmor != true
+                || node?.apparel == null || parms.pawn?.apparel == null)
             {
                 return;
             }

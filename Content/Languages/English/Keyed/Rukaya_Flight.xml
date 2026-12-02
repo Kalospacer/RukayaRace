@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <Rukaya_AutoTakeoffOnDraft>Automatically take off when drafted</Rukaya_AutoTakeoffOnDraft>
+  <!-- 中文：征召时自动起飞 -->
+  <Rukaya_HideInnerApparelUnderArmor>Hide inner apparel under power armor and vacuum suits</Rukaya_HideInnerApparelUnderArmor>
+  <!-- 中文：动力甲与真空服隐藏内层衣物 -->
 
   <Rukaya_FlightModeCommandOn>Flight: on</Rukaya_FlightModeCommandOn>
   <Rukaya_FlightModeCommandOnDesc>This Rukaya takes off on being drafted and stays airborne until this switch is turned off or she is undrafted.\n\nShe ignores this switch while engaging an enemy target and will take off regardless.\n\nRequires two functioning natural or bionic wings (at least 50% efficiency each) and at least 10% satiety.</Rukaya_FlightModeCommandOnDesc>

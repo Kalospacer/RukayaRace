@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RAV_Yak141Aircraft.label>卢卡娅轻型战斗机</RAV_Yak141Aircraft.label>
-  <RAV_Yak141Aircraft.description>停机坪尺寸：小；跑道尺寸：34x7（可选）。单座轻型战斗机，配有五个挂点和固定机炮。支持垂直起飞，但耗油更高、载荷更低；中央挂点仅限副油箱或吊舱。</RAV_Yak141Aircraft.description>
+  <RAV_Yak141Aircraft.description>停机坪尺寸：小；跑道尺寸（宽x长）：7x34（可选）。单座轻型战斗机，配有五个挂点和固定机炮。支持垂直起飞，但耗油更高、载荷更低；中央挂点仅限副油箱或吊舱。</RAV_Yak141Aircraft.description>
   <RAV_Mig31Aircraft.label>卢卡娅截击机</RAV_Mig31Aircraft.label>
-  <RAV_Mig31Aircraft.description>停机坪尺寸：中；跑道尺寸：46x9。双座高速截击机，配有七个挂点，适合长航程截击与重型对地打击。</RAV_Mig31Aircraft.description>
+  <RAV_Mig31Aircraft.description>停机坪尺寸：中；跑道尺寸（宽x长）：9x46。双座高速截击机，配有七个挂点，适合长航程截击与重型对地打击。</RAV_Mig31Aircraft.description>
   <RAV_An72Aircraft.label>卢卡娅运输机</RAV_An72Aircraft.label>
-  <RAV_An72Aircraft.description>停机坪尺寸：大；跑道尺寸：54x13。双座运输机，载重与载员能力出色，两侧发动机外侧各有一个挂点。</RAV_An72Aircraft.description>
+  <RAV_An72Aircraft.description>停机坪尺寸：大；跑道尺寸（宽x长）：13x54。双座运输机，载重与载员能力出色，两侧发动机外侧各有一个挂点。</RAV_An72Aircraft.description>
   <RAV_PadSmall.label>小型飞机停机坪</RAV_PadSmall.label>
   <RAV_PadSmall.description>9×9格停机坪，可停放轻型战斗机，支持设定朝向与查看滑行路线。</RAV_PadSmall.description>
   <RAV_Pad.label>中型飞机停机坪</RAV_Pad.label>

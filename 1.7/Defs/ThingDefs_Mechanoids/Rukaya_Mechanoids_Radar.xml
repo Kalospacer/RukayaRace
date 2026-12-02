@@ -31,7 +31,17 @@
       <StaggerDurationFactor>0</StaggerDurationFactor>
       <MechEnergyUsageFactor>0.5</MechEnergyUsageFactor>
     </statBases>
-    <tools Inherit="False" />
+    <tools Inherit="False">
+      <li>
+        <label>chassis hull</label>
+        <!-- 中文：底盘车体 -->
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>7</power>
+        <cooldownTime>3.4</cooldownTime>
+      </li>
+    </tools>
     <race>
       <body>Rukaya_MechRadarBody</body>
     </race>

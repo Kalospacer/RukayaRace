@@ -3,5 +3,7 @@
     <v1.7>
         <li>1.7</li>
         <li>Content</li>
+        <li IfModActive="Ludeon.RimWorld.Royalty">1.7/Royalty</li>
+        <li IfModActive="Ludeon.RimWorld.Royalty">Content/Royalty</li>
     </v1.7>
 </loadFolders>

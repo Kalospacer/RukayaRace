@@ -24,10 +24,10 @@ public class LoadoutWindow : Window
         Widgets.DrawBoxSolid(new Rect(12, 105, width, 226), new Color(0.09f, 0.12f, 0.15f));
         GUI.DrawTexture(new Rect(12 + width / 2 - 200, 107, 400, 220), plane.def.uiIcon, ScaleMode.ScaleToFit);
         Widgets.Label(new Rect(30, 122, 290, 75), plane.IsTransport
-            ? "1—2号挂点（机翼外侧）\n可挂武器、副油箱或吊舱"
+            ? "Rukaya_TransportHardpoints".Translate().ToString()
             : plane.Heavy ? "1—7号挂点\n3、4、5号可挂副油箱与吊舱" : "1—5号挂点，含固定机炮\n3号仅限副油箱与吊舱");
         Widgets.Label(new Rect(width - 266, 122, 270, 75), plane.IsTransport
-            ? "不可挂活性物质导弹\n需2名飞行员"
+            ? "Rukaya_TransportPilotRequirement".Translate().ToString()
             : plane.Heavy ? "4号挂点双倍备弹\n活性物质导弹限4号" : "垂直起飞：1100 kg / 18燃料\n跑道起飞：1800 kg / 5燃料");
         for (int i = 0; i < plane.mounts.Count; i++)
         {

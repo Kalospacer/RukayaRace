@@ -12,6 +12,10 @@ namespace RukayaRace.Diet
 
         private static ThingDef cachedRukayaDef;
         private static bool rukayaDefResolved;
+        private static ThingDef cachedFigDef;
+        private static bool figDefResolved;
+        private static ThingDef cachedBerriesDef;
+        private static bool berriesDefResolved;
 
         public static bool IsRukaya(Pawn pawn)
         {
@@ -23,6 +27,46 @@ namespace RukayaRace.Diet
             }
             return cachedRukayaDef != null && pawn.def == cachedRukayaDef;
         }
+
+        private static ThingDef FigDef
+        {
+            get
+            {
+                if (!figDefResolved)
+                {
+                    figDefResolved = true;
+                    cachedFigDef = DefDatabase<ThingDef>.GetNamedSilentFail("Rukaya_Fig");
+                }
+                return cachedFigDef;
+            }
+        }
+
+        private static ThingDef BerriesDef
+        {
+            get
+            {
+                if (!berriesDefResolved)
+                {
+                    berriesDefResolved = true;
+                    cachedBerriesDef = DefDatabase<ThingDef>.GetNamedSilentFail("RawBerries");
+                }
+                return cachedBerriesDef;
+            }
+        }
+
+        public static bool ContainsFoodDef(Thing food, ThingDef targetDef)
+        {
+            if (food == null || targetDef == null)
+                return false;
+            if (food.def == targetDef)
+                return true;
+            CompIngredients ingredients = food.TryGetComp<CompIngredients>();
+            return ingredients?.ingredients != null && ingredients.ingredients.Contains(targetDef);
+        }
+
+        public static bool ContainsFig(Thing food) => ContainsFoodDef(food, FigDef);
+
+        public static bool ContainsBerries(Thing food) => ContainsFoodDef(food, BerriesDef);
 
         // Any includes milk/eggs. We deliberately have only two dietary categories.
         // GetFoodKind examines CompIngredients, so any meat makes a mixed meal meat food.
@@ -70,6 +114,25 @@ namespace RukayaRace.Diet
             pawn?.needs?.mood?.thoughts.situational.Notify_SituationalThoughtsDirty();
         }
 
+        public void Notify_FruitBonus(bool ateFig, bool ateBerries)
+        {
+            Pawn pawn = parent as Pawn;
+            var memories = pawn?.needs?.mood?.thoughts?.memories;
+            if (memories == null)
+                return;
+
+            if (ateFig && RukayaDietDefOf.Rukaya_AteFig != null)
+            {
+                memories.RemoveMemoriesOfDef(RukayaDietDefOf.Rukaya_AteBerries);
+                memories.TryGainMemory(RukayaDietDefOf.Rukaya_AteFig);
+            }
+            else if (ateBerries && RukayaDietDefOf.Rukaya_AteBerries != null
+                && memories.GetFirstMemoryOfDef(RukayaDietDefOf.Rukaya_AteFig) == null)
+            {
+                memories.TryGainMemory(RukayaDietDefOf.Rukaya_AteBerries);
+            }
+        }
+
         // Need-bar debug controls edit the same clock without fabricating an eaten meal.
         public void SetElapsedTicks(int elapsedTicks)
         {
@@ -111,6 +174,8 @@ namespace RukayaRace.Diet
     public static class RukayaDietDefOf
     {
         public static ThoughtDef Rukaya_AteVegetarian;
+        public static ThoughtDef Rukaya_AteBerries;
+        public static ThoughtDef Rukaya_AteFig;
 
         static RukayaDietDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RukayaDietDefOf));
     }

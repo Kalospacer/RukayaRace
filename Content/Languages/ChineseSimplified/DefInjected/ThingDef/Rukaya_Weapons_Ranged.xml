@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <Bullet_Rukaya_NailGun.label>工业射钉</Bullet_Rukaya_NailGun.label>
+  <Rukaya_NailGun.label>卢卡娅工业射钉枪</Rukaya_NailGun.label>
+  <Rukaya_NailGun.description>一种使用火药药筒将钢钉打入建筑材料的施工工具。其结构简单，能加快紧固与装配作业，危急时也可作为近距离防身武器。</Rukaya_NailGun.description>
 
   <Bullet_Rukaya_Revolver.label>警用左轮手枪弹</Bullet_Rukaya_Revolver.label>
   <Bullet_Rukaya_Rifle.label>长步枪弹</Bullet_Rukaya_Rifle.label>
@@ -44,10 +47,10 @@
   <Rukaya_Rifle.description>一种为审慎瞄准射击而调校的长型栓动步枪。它的枪机动作缓慢，整枪也更笨重，但射程更远，杀伤力也高于普通工业武器。</Rukaya_Rifle.description>
 
   <Rukaya_AssaultRifle.label>卢卡娅突击步枪</Rukaya_AssaultRifle.label>
-  <Rukaya_AssaultRifle.description>一把按卢卡娅标准打造的全尺寸突击步枪。它比人类步枪更重，点射后的复位也更慢，但拥有更紧密的弹着分布，以及更远距离上的稳定终端杀伤。</Rukaya_AssaultRifle.description>
+  <Rukaya_AssaultRifle.description>一把符合卢卡娅标准的全尺寸突击步枪。其可控点射兼具强劲终端效能与更快的连射间恢复速度，同时在较远距离仍保持可靠精度。</Rukaya_AssaultRifle.description>
 
   <Rukaya_MarksmanRifle.label>卢卡娅精准射手步枪</Rukaya_MarksmanRifle.label>
-  <Rukaya_MarksmanRifle.description>一把为中远距离审慎瞄准射击打造的半自动精准射手步枪。和专职狙击步枪相比，它牺牲了一部分极限射程，但换来了更快的射击循环，以及配合全威力步枪弹时依然出色的精度。
+  <Rukaya_MarksmanRifle.description>一把为中远距离有纪律的瞄准射击打造的半自动精准射手步枪。二连发可迅速跟进射击，同时保持出色精度与全威力打击，极限射程则逊于专用狙击步枪。
 活性物质模式下，发射燃烧精准射手步枪弹药。</Rukaya_MarksmanRifle.description>
 
   <Rukaya_Pistol.label>卢卡娅制式手枪</Rukaya_Pistol.label>

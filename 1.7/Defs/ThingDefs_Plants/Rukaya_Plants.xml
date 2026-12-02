@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="DeciduousTreeBase">
+    <defName>Rukaya_FigTree</defName>
+    <label>fig tree</label>
+    <!-- 中文：无花果树 -->
+    <description>A cultivated deciduous fig tree that bears sweet fruit repeatedly throughout the growing season. Once established, it provides a steady harvest without replanting, though it grows slowly and cannot be planted indoors.</description>
+    <!-- 中文翻译：一种栽培落叶无花果树，可在生长季中反复结出甘甜的果实。成型后无需重种即可稳定采收，但生长较慢且无法在室内种植。 -->
+    <thingClass>RukayaRace.Plants.Plant_RukayaFigTree</thingClass>
+    <uiIconPath>Rukaya/Plant/FigTree/FigTree</uiIconPath>
+    <graphicData>
+      <texPath>Rukaya/Plant/FigTree</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <shaderType>CutoutPlant</shaderType>
+      <shadowData>
+        <volume>(0.2, 0.35, 0.13)</volume>
+        <offset>(0,0,-0.42)</offset>
+      </shadowData>
+    </graphicData>
+    <minifiedDef IsNull="True" />
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Beauty>2</Beauty>
+      <BeautyOutdoors>2</BeautyOutdoors>
+      <Nutrition>2</Nutrition>
+      <Mass>150</Mass>
+      <Flammability>0.8</Flammability>
+    </statBases>
+    <selectable>true</selectable>
+    <pathCost>42</pathCost>
+    <passability>PassThroughOnly</passability>
+    <blockWind>true</blockWind>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <ingestible />
+    <modExtensions>
+      <li Class="RukayaRace.Plants.RukayaFigTreeExtension">
+        <saplingGrowthThreshold>0.5</saplingGrowthThreshold>
+        <saplingGraphicPath>Rukaya/Plant/FigTree_Sapling</saplingGraphicPath>
+        <saplingLeaflessGraphicPath>Rukaya/Plant/FigTree_SaplingLeafless</saplingLeaflessGraphicPath>
+        <saplingLeaflessSnowOverlayGraphicPath>Rukaya/Plant/FigTree_SaplingLeaflessSnowy</saplingLeaflessSnowOverlayGraphicPath>
+        <leaflessGraphicPath>Rukaya/Plant/FigTree_Leafless</leaflessGraphicPath>
+        <leaflessSnowOverlayGraphicPath>Rukaya/Plant/FigTree_LeaflessSnowy</leaflessSnowOverlayGraphicPath>
+      </li>
+    </modExtensions>
+    <plant>
+      <forceIsTree>true</forceIsTree>
+      <treeCategory>Full</treeCategory>
+      <humanFoodPlant>true</humanFoodPlant>
+      <purpose>Food</purpose>
+      <fertilityMin>0.7</fertilityMin>
+      <fertilitySensitivity>0.5</fertilitySensitivity>
+      <growDays>16</growDays>
+      <lifespanDaysPerGrowDays>0</lifespanDaysPerGrowDays>
+      <minGrowthTemperature>0</minGrowthTemperature>
+      <minOptimalGrowthTemperature>8</minOptimalGrowthTemperature>
+      <maxOptimalGrowthTemperature>45</maxOptimalGrowthTemperature>
+      <maxGrowthTemperature>60</maxGrowthTemperature>
+      <immatureGraphicPath>Rukaya/Plant/FigTree_NoFruit</immatureGraphicPath>
+      <leaflessGraphicPath>Rukaya/Plant/FigTree_Leafless</leaflessGraphicPath>
+      <dieIfLeafless>false</dieIfLeafless>
+      <sowWork>5000</sowWork>
+      <sowMinSkill>6</sowMinSkill>
+      <sowResearchPrerequisites>
+        <li>TreeSowing</li>
+      </sowResearchPrerequisites>
+      <mustBeWildToSow>false</mustBeWildToSow>
+      <sowTags><li>Ground</li></sowTags>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>Rukaya_Fig</harvestedThingDef>
+      <harvestYield>60</harvestYield>
+      <harvestMinGrowth>0.9</harvestMinGrowth>
+      <harvestAfterGrowth>0.65</harvestAfterGrowth>
+      <harvestWork>310</harvestWork>
+      <harvestFailable>true</harvestFailable>
+      <blockAdjacentSow>true</blockAdjacentSow>
+      <interferesWithRoof>true</interferesWithRoof>
+      <visualSizeRange>1.4~2.0</visualSizeRange>
+      <topWindExposure>0.15</topWindExposure>
+      <maxMeshCount>1</maxMeshCount>
+    </plant>
+  </ThingDef>
+</Defs>

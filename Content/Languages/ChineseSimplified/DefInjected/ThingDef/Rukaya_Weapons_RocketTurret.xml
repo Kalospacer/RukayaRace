@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_Gun_RocketTurret.label>炮塔火箭巢</Rukaya_Gun_RocketTurret.label>
+  <Rukaya_Gun_RocketTurret.description>安装在无人地面炮座上的航空火箭巢。炮塔通电后会自动向视线内的敌人齐射高爆火箭弹。需要补充化合燃料，受损时可能殉爆。</Rukaya_Gun_RocketTurret.description>
+  <Rukaya_Projectile_RocketTurret.label>炮塔火箭弹</Rukaya_Projectile_RocketTurret.label>
+</LanguageData>

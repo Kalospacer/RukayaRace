@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>Rukaya_Fig</defName>
+    <label>figs</label>
+    <!-- 中文：无花果 -->
+    <description>Sweet, soft figs harvested from fig trees. They can be eaten raw without penalty and are especially prized by Rukaya.</description>
+    <!-- 中文翻译：从无花果树上采收的甘甜软果，可直接生食，深受卢卡娅喜爱。 -->
+    <graphicData>
+      <texPath>Rukaya/Items/Fig/Rukaya_Fig</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Nutrition>0.05</Nutrition>
+      <MarketValue>1.2</MarketValue>
+      <Mass>0.027</Mass>
+    </statBases>
+    <ingestible>
+      <preferability>RawTasty</preferability>
+      <tasteThought />
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>16</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

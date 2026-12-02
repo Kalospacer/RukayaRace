@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/JoyGiverDef[defName="Play_MusicalInstrument"]/thingDefs</xpath>
+    <value>
+      <li>Rukaya_Theremin</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/RoyalTitleDef/throneRoomRequirements/li[@Class="RoomRequirement_ThingAnyOf"]/things[li="Harp"]</xpath>
+    <value>
+      <li>Rukaya_Theremin</li>
+    </value>
+  </Operation>
+</Patch>

@@ -26,8 +26,8 @@
     <defName>RAV_Yak141Aircraft</defName>
     <label>Rukaya light fighter</label>
     <!-- 中文：卢卡娅轻型战斗机 -->
-    <description>Pad size: Small; Runway size: 34x7 (optional). A single-seat light fighter with five hardpoints and a fixed cannon. Supports vertical takeoff at higher fuel cost and lower payload; center hardpoint accepts drop tanks or pods only.</description>
-    <!-- 中文：停机坪尺寸：小；跑道尺寸：34x7（可选）。单座轻型战斗机，配有五个挂点和固定机炮。支持垂直起飞，但耗油更高、载荷更低；中央挂点仅限副油箱或吊舱。 -->
+    <description>Pad size: Small; Runway size (width x length): 7x34 (optional). A single-seat light fighter with five hardpoints and a fixed cannon. Supports vertical takeoff at higher fuel cost and lower payload; center hardpoint accepts drop tanks or pods only.</description>
+    <!-- 中文：停机坪尺寸：小；跑道尺寸（宽x长）：7x34（可选）。单座轻型战斗机，配有五个挂点和固定机炮。支持垂直起飞，但耗油更高、载荷更低；中央挂点仅限副油箱或吊舱。 -->
     <size>(5,7)</size>
     <graphicData><texPath>Rukaya/Aviation/Yak141</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(8.5,8.5)</drawSize><shaderType>CutoutComplex</shaderType></graphicData>
     <comps>
@@ -45,8 +45,8 @@
     <researchPrerequisites Inherit="False"><li>Rukaya_Mig31Research</li></researchPrerequisites>
     <label>Rukaya interceptor</label>
     <!-- 中文：卢卡娅截击机 -->
-    <description>Pad size: Medium; Runway size: 46x9. A two-seat high-speed interceptor with seven hardpoints, built for long-range interception and heavy ordnance strikes.</description>
-    <!-- 中文：停机坪尺寸：中；跑道尺寸：46x9。双座高速截击机，配有七个挂点，适合长航程截击与重型对地打击。 -->
+    <description>Pad size: Medium; Runway size (width x length): 9x46. A two-seat high-speed interceptor with seven hardpoints, built for long-range interception and heavy ordnance strikes.</description>
+    <!-- 中文：停机坪尺寸：中；跑道尺寸（宽x长）：9x46。双座高速截击机，配有七个挂点，适合长航程截击与重型对地打击。 -->
     <size>(7,9)</size>
     <uiIconScale>0.758</uiIconScale>
     <graphicData><texPath>Rukaya/Aviation/Mig31</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(10.5,10.5)</drawSize><shaderType>CutoutComplex</shaderType></graphicData>
@@ -66,8 +66,8 @@
     <defName>RAV_An72Aircraft</defName>
     <label>Rukaya transport aircraft</label>
     <!-- 中文：卢卡娅运输机 -->
-    <description>Pad size: Large; Runway size: 54x13. A two-pilot transport aircraft with large cargo and passenger capacity, plus two wing hardpoints outboard of the engines.</description>
-    <!-- 中文：停机坪尺寸：大；跑道尺寸：54x13。双座运输机，载重与载员能力出色，两侧发动机外侧各有一个挂点。 -->
+    <description>Pad size: Large; Runway size (width x length): 13x54. A two-pilot transport aircraft with large cargo and passenger capacity, plus two wing hardpoints outboard of the engines.</description>
+    <!-- 中文：停机坪尺寸：大；跑道尺寸（宽x长）：13x54。双座运输机，载重与载员能力出色，两侧发动机外侧各有一个挂点。 -->
     <size>(11,11)</size>
     <uiIconScale>0.638</uiIconScale>
     <graphicData><texPath>Rukaya/Aviation/An72</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(15,15)</drawSize><shaderType>CutoutComplex</shaderType></graphicData>

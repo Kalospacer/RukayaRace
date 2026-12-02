@@ -32,8 +32,8 @@
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
       <li Class="CompProperties_Refuelable">
-        <fuelConsumptionRate>24.0</fuelConsumptionRate>
-        <fuelCapacity>72.0</fuelCapacity>
+        <fuelConsumptionRate>4.0</fuelConsumptionRate>
+        <fuelCapacity>12.0</fuelCapacity>
         <fuelFilter><thingDefs><li>Rukaya_ActiveMatterContainer</li></thingDefs></fuelFilter>
         <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
         <canEjectFuel>true</canEjectFuel>

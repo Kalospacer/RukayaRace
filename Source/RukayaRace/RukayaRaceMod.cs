@@ -101,6 +101,17 @@ namespace RukayaRace
                 NotifyActiveMatterWeaponsSettingsChanged();
             }
 
+            listing.Gap(12f);
+            listing.CheckboxLabeled("Rukaya_AutoTakeoffOnDraft".Translate(), ref Settings.autoTakeoffOnDraft);
+
+            listing.Gap(12f);
+            bool previousHideInnerApparel = Settings.hideInnerApparelUnderArmor;
+            listing.CheckboxLabeled("Rukaya_HideInnerApparelUnderArmor".Translate(), ref Settings.hideInnerApparelUnderArmor);
+            if (Settings.hideInnerApparelUnderArmor != previousHideInnerApparel)
+            {
+                RefreshPawnApparelGraphics();
+            }
+
             listing.Gap(18f);
             listing.Label("Rukaya_TrioSettings".Translate());
             DrawProbability(listing, "Rukaya_TrioInitial", ref Settings.trioInitialChance);
@@ -131,6 +142,7 @@ namespace RukayaRace
             Settings.ClampValues();
             ApplySettingsToDefs();
             NotifyActiveMatterWeaponsSettingsChanged();
+            RefreshPawnApparelGraphics();
             base.WriteSettings();
         }
 
@@ -186,6 +198,22 @@ namespace RukayaRace
                     {
                         thing.GetComp<Weapons.CompRukayaActiveMatterWeapon>()?.NotifySettingsChanged();
                     }
+                }
+            }
+        }
+
+        private static void RefreshPawnApparelGraphics()
+        {
+            if (Current.Game == null)
+            {
+                return;
+            }
+
+            foreach (Map map in Find.Maps)
+            {
+                foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+                {
+                    pawn.Drawer?.renderer?.SetAllGraphicsDirty();
                 }
             }
         }

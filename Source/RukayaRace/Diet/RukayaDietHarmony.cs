@@ -70,20 +70,47 @@ namespace RukayaRace.Diet
     [HarmonyPatch(typeof(Thing), nameof(Thing.Ingested))]
     public static class RukayaDietIngestedPatch
     {
-        public static void Prefix(Thing __instance, Pawn ingester, out bool __state)
+        public struct IngestState
         {
-            // Capture ingredients before Ingested destroys the last item in a stack.
-            __state = !__instance.Destroyed && __instance.IngestibleNow
-                && RukayaDietUtility.IsRukaya(ingester)
-                && RukayaDietUtility.SatisfiesVegetarianNeed(__instance);
+            public bool SatisfiesVegetarian;
+            public bool AteFig;
+            public bool AteBerries;
         }
 
-        public static void Postfix(Pawn ingester, float __result, bool __state)
+        public static void Prefix(Thing __instance, Pawn ingester, out IngestState __state)
+        {
+            // Capture ingredients before Ingested destroys the last item in a stack.
+            if (!__instance.Destroyed && __instance.IngestibleNow && RukayaDietUtility.IsRukaya(ingester))
+            {
+                __state = new IngestState
+                {
+                    SatisfiesVegetarian = RukayaDietUtility.SatisfiesVegetarianNeed(__instance),
+                    AteFig = RukayaDietUtility.ContainsFig(__instance),
+                    AteBerries = RukayaDietUtility.ContainsBerries(__instance)
+                };
+            }
+            else
+            {
+                __state = default;
+            }
+        }
+
+        public static void Postfix(Pawn ingester, float __result, IngestState __state)
         {
             // Runs for map ingestion, patient feeding and caravan ingestion through Thing.Ingested.
             // An interrupted or failed meal with no nutrition must not grant the memory.
-            if (__state && __result > 0f && !ingester.Dead)
-                ingester.TryGetComp<CompRukayaDiet>()?.Notify_VegetarianMeal();
+            if (__result <= 0f || ingester.Dead)
+                return;
+
+            CompRukayaDiet diet = ingester.TryGetComp<CompRukayaDiet>();
+            if (diet == null)
+                return;
+
+            if (__state.SatisfiesVegetarian)
+                diet.Notify_VegetarianMeal();
+
+            if (__state.AteFig || __state.AteBerries)
+                diet.Notify_FruitBonus(__state.AteFig, __state.AteBerries);
         }
     }
 }

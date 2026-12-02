@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_TransportHardpoints>Two outer wing hardpoints\nMount weapons, drop tanks, or pods</Rukaya_TransportHardpoints>
+  <!-- 中文：两个外翼挂点\n可挂武器、副油箱或吊舱 -->
+  <Rukaya_TransportPilotRequirement>Requires two pilots</Rukaya_TransportPilotRequirement>
+  <!-- 中文：需2名飞行员 -->
+  <Rukaya_RunwayRequirements>Mark a rectangular runway at least 18 cells from the map edge. Keep it, its shoulders, and taxiways clear. Light fighters can take off and land vertically without a runway.\n\nLight fighter: 7x34\nInterceptor: 9x46\nTransport aircraft: 13x54</Rukaya_RunwayRequirements>
+  <!-- 中文：划出距地图边缘至少18格的矩形跑道，保持跑道、道肩与滑行通道净空。轻型战斗机可无跑道垂直起降。\n\n轻型战斗机：7x34\n截击机：9x46\n运输机：13x54 -->
+</LanguageData>

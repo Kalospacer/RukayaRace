@@ -494,7 +494,7 @@ public class Designator_Runway : Designator_ZoneAdd
     public Designator_Runway()
     {
         zoneTypeToPlace = typeof(RunwayZone); defaultLabel = "跑道区";
-        defaultDesc = "划出矩形净空跑道（距地图边缘至少18格），并保持跑道、道肩与滑行通道净空。所需尺寸：轻型战斗机 34×7（可选，支持垂直起降）、截击机 46×9、运输机 54×13。";
+        defaultDesc = "Rukaya_RunwayRequirements".Translate();
         icon = AV.Icon(AviationArt.Command("RunwayZone_Set"));
     }
     protected override Zone MakeNewZone() => new RunwayZone(Map.zoneManager);

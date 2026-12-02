@@ -150,6 +150,10 @@
       <WorkToMake>8000</WorkToMake>
       <Mass>2.5</Mass>
     </statBases>
+    <equippedStatOffsets>
+      <MiningSpeed>0.25</MiningSpeed>
+      <MiningYield>0.10</MiningYield>
+    </equippedStatOffsets>
     <costList>
       <Steel>55</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -351,6 +355,10 @@
       <WorkToMake>22000</WorkToMake>
       <Mass>4.8</Mass>
     </statBases>
+    <equippedStatOffsets>
+      <ConstructionSpeed>0.15</ConstructionSpeed>
+      <ConstructSuccessChance>0.05</ConstructSuccessChance>
+    </equippedStatOffsets>
     <costList>
       <Rukaya_ActiveMatterContainer>18</Rukaya_ActiveMatterContainer>
     </costList>

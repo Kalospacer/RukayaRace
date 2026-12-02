@@ -232,15 +232,17 @@
       <shaderType>Cutout</shaderType>
     </graphicData>
     <statBases>
-      <Mass>9.0</Mass>
-      <EquipDelay>10.0</EquipDelay>
-      <MaxHitPoints>320</MaxHitPoints>
-      <WorkToMake>42000</WorkToMake>
-      <ArmorRating_Sharp>1.05</ArmorRating_Sharp>
-      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
-      <ArmorRating_Heat>0.55</ArmorRating_Heat>
-      <Insulation_Cold>55</Insulation_Cold>
-      <Insulation_Heat>45</Insulation_Heat>
+      <Mass>15</Mass>
+      <EquipDelay>17</EquipDelay>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToMake>75000</WorkToMake>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Beauty>-3</Beauty>
+      <ArmorRating_Sharp>1.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.6</ArmorRating_Heat>
+      <Insulation_Cold>70</Insulation_Cold>
+      <Insulation_Heat>12</Insulation_Heat>
     </statBases>
     <costList>
       <Cloth>70</Cloth>
@@ -270,10 +272,8 @@
       </tags>
     </apparel>
     <equippedStatOffsets>
-      <AimingDelayFactor>-0.10</AimingDelayFactor>
-      <MeleeHitChance>0.10</MeleeHitChance>
-      <MeleeDodgeChance>0.05</MeleeDodgeChance>
-      <MoveSpeed>0.20</MoveSpeed>
+      <MoveSpeed>-0.5</MoveSpeed>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.3</SlaveSuppressionOffset>
       <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.3</VacuumResistance>
     </equippedStatOffsets>
     <tradeTags>

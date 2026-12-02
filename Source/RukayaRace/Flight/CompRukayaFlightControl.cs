@@ -24,7 +24,7 @@ namespace RukayaRace.Flight
         private RukayaFlightMode mode = RukayaFlightMode.Never;
         private bool airborneHediffApplied;
 
-        /// <summary>Drafted state as of the last tick, used to detect the undraft edge.</summary>
+        /// <summary>Drafted state as of the last tick, used to detect a new draft.</summary>
         private bool lastDrafted;
 
         /// <summary>Airborne state as of the last tick, used to detect the take-off edge (one phase roll per flight).</summary>
@@ -368,8 +368,7 @@ namespace RukayaRace.Flight
         // ------------------------------------------------------------ flight stance
 
         /// <summary>
-        /// Drafting is the only entry point for flight, so undrafting also switches the flight option back
-        /// off (requirement R5). The option is a per-deployment switch, not a permanent character setting.
+        /// Drafting can switch flight on for the current deployment; undrafting resets the stance.
         ///
         /// The latch also releases when the pawn can no longer honour the switch at all - a wing shot off, a
         /// downed pawn, starvation. Without that the switch stays lit at "on" for a pawn that is standing on
@@ -385,7 +384,15 @@ namespace RukayaRace.Flight
                 return;
             }
 
-            lastDrafted = pawn.Drafted;
+            bool drafted = pawn.Drafted;
+            bool newlyDrafted = drafted && !lastDrafted;
+            lastDrafted = drafted;
+
+            if (newlyDrafted && pawn.IsColonistPlayerControlled && CanEverFlyNow
+                && (RukayaRaceMod.Settings?.autoTakeoffOnDraft ?? true))
+            {
+                mode = RukayaFlightMode.Always;
+            }
 
             if (mode == RukayaFlightMode.Never)
             {
@@ -393,7 +400,7 @@ namespace RukayaRace.Flight
             }
 
             // Home only on real reasons, never on the switch's own state.
-            if (!pawn.Drafted || !BothWings || !IsWellFed)
+            if (!drafted || !BothWings || !IsWellFed)
             {
                 mode = RukayaFlightMode.Never;
             }

@@ -25,6 +25,34 @@
   </RecipeDef>
 
   <RecipeDef ParentName="Rukaya_MakeRangedWeaponBase">
+    <defName>Make_Rukaya_NailGun</defName>
+    <label>craft industrial nail gun</label>
+    <!-- 中文翻译：制造工业射钉枪 -->
+    <workAmount>2800</workAmount>
+    <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products><Rukaya_NailGun>1</Rukaya_NailGun></products>
+    <researchPrerequisite>Rukaya_Weapon_I</researchPrerequisite>
+    <skillRequirements><Crafting>3</Crafting></skillRequirements>
+    <displayPriority>395</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Rukaya_MakeRangedWeaponBase">
     <defName>Make_Rukaya_Revolver</defName>
     <label>craft police revolver</label>
     <!-- 中文翻译：制作警用左轮手枪 -->

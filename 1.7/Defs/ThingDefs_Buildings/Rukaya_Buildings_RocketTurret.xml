@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Rukaya_RocketTurret</defName>
+    <label>Rukaya rocket launcher turret</label>
+    <!-- 中文：卢卡娅火箭发射器 -->
+    <description>A rocket launcher rebuilt from an aircraft rocket pod. When powered, it automatically fires salvos of high-explosive rockets at enemies in sight without an operator. It must be resupplied with chemfuel and may explode when damaged.</description>
+    <!-- 中文翻译：用航空火箭巢改装的火箭发射器。通电后会自动向视线内的敌人齐射高爆火箭弹，无需操作员。需要补充化合燃料，受损时可能殉爆。 -->
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_NavalArtillery/Rukaya_NavalArtillery_base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(5.07,5.07)</drawSize>
+      <drawOffset>(0.0063,0,-0.0581)</drawOffset>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(1.8,0.4,2.0)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Rukaya/Building/Rukaya_RocketTurret/Rukaya_RocketTurret_icon</uiIconPath>
+    <uiIconScale>1.25</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stealable>false</stealable>
+    <size>(2,2)</size>
+    <drawHighlight>true</drawHighlight>
+    <drawHighlightOnlyForHostile>true</drawHighlightOnlyForHostile>
+    <castEdgeShadows>true</castEdgeShadows>
+    <filthLeaving>Filth_RubbleBuilding</filthLeaving>
+    <constructEffect>ConstructMetal</constructEffect>
+    <repairEffect>Repair</repairEffect>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>7500</WorkToBuild>
+      <Mass>60</Mass>
+      <Flammability>0.7</Flammability>
+      <Beauty>-20</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>225</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks>
+        <explosiveRadius>5.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Rockets</fuelLabel>
+        <!-- 中文：火箭弹 -->
+        <fuelGizmoLabel>Rockets</fuelGizmoLabel>
+        <!-- 中文：火箭弹 -->
+        <outOfFuelMessage>Needs rockets</outOfFuelMessage>
+        <!-- 中文：需要装填火箭弹 -->
+        <fuelFilter><thingDefs><li>Chemfuel</li></thingDefs></fuelFilter>
+        <fuelCapacity>32</fuelCapacity>
+        <fuelMultiplier>0.25</fuelMultiplier>
+        <initialFuelPercent>0.25</initialFuelPercent>
+        <autoRefuelPercent>0.75</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <factorByDifficulty>false</factorByDifficulty>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelIconPath>Things/Item/Resource/Chemfuel</fuelIconPath>
+      </li>
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>Stun</li>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+    </comps>
+    <costList>
+      <Steel>200</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Chemfuel>32</Chemfuel>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <building>
+      <combatPower>120</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Rukaya_Gun_RocketTurret</turretGunDef>
+      <turretTopDrawSize>2.48</turretTopDrawSize>
+      <turretBurstCooldownTime>12</turretBurstCooldownTime>
+      <turretBurstWarmupTime>2.5</turretBurstWarmupTime>
+      <playTargetAcquiredSound>false</playTargetAcquiredSound>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>Rukaya_Weapon_III</li>
+    </researchPrerequisites>
+    <uiOrder>2529.5</uiOrder>
+  </ThingDef>
+</Defs>

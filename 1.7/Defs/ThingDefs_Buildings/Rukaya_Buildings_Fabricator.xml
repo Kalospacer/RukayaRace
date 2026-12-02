@@ -77,7 +77,7 @@
     <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
     <costList>
       <Steel>150</Steel>
-      <Rukaya_ActiveMatterContainer>180</Rukaya_ActiveMatterContainer>
+      <Rukaya_ActiveMatterContainer>24</Rukaya_ActiveMatterContainer>
       <ComponentIndustrial>10</ComponentIndustrial>
     </costList>
     <comps>

@@ -31,7 +31,35 @@
         <!-- 中文：吃了素食 -->
         <description>A vegetarian meal leaves me comfortable and content. This is the food my body longs for.</description>
         <!-- 中文翻译：一顿素食让我舒适又满足。这才是我的身体渴望的食物。 -->
-        <baseMoodEffect>10</baseMoodEffect>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>Rukaya_AteBerries</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate berries</label>
+        <!-- 中文：吃了莓果 -->
+        <description>The sweet, juicy taste of berries was a pleasant treat.</description>
+        <!-- 中文翻译：甘甜多汁的莓果滋味令人愉悦。 -->
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>Rukaya_AteFig</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate figs</label>
+        <!-- 中文：吃了无花果 -->
+        <description>Rich, honey-sweet figs delight my palate and leave me in high spirits.</description>
+        <!-- 中文翻译：浓郁清甜的无花果正合我的口味，让我心情舒畅。 -->
+        <baseMoodEffect>8</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

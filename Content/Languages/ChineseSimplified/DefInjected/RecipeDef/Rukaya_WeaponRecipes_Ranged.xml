@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <Make_Rukaya_NailGun.label>制造工业射钉枪</Make_Rukaya_NailGun.label>
+  <Make_Rukaya_NailGun.jobString>正在制造工业射钉枪。</Make_Rukaya_NailGun.jobString>
 
   <Make_Rukaya_Revolver.label>制作警用左轮手枪</Make_Rukaya_Revolver.label>
   <Make_Rukaya_Revolver.jobString>正在制作警用左轮手枪。</Make_Rukaya_Revolver.jobString>

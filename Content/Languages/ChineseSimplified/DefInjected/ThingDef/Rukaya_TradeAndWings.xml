@@ -2,6 +2,7 @@
 <LanguageData>
   <Rukaya_MechContainer.label>卢卡娅运输机械体</Rukaya_MechContainer.label>
   <Rukaya_MechContainer.description>一种无武装的卢卡娅运输机械体。螺旋推进底盘能够载着补给穿越崎岖地形，为商队提供300千克载重。它依靠护卫提供保护。</Rukaya_MechContainer.description>
+  <Rukaya_MechContainer.tools.0.label>撞角挡板</Rukaya_MechContainer.tools.0.label>
   <Rukaya_ProstheticWing.label>义翼</Rukaya_ProstheticWing.label>
   <Rukaya_ProstheticWing.description>一片带机械关节与柔性翼膜的卢卡娅义翼。它能够恢复缺失翅膀的外形，但无法支持飞行。</Rukaya_ProstheticWing.description>
   <Rukaya_BionicWing.label>仿生翼</Rukaya_BionicWing.label>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Rukaya_Gun_MachineCannonSentry</defName>
+    <label>machine cannon sentry gun</label>
+    <!-- 中文：自动机枪塔炮身 -->
+    <description>A turret-mounted Rukaya light machine gun configured for fast, controlled bursts.</description>
+    <!-- 中文翻译：一挺安装在炮塔上的卢卡娅轻机枪，采用快速而稳定的点射设定。 -->
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_MachineCannonSentry/Rukaya_MachineCannonSentry</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <AccuracyTouch>0.88</AccuracyTouch>
+      <AccuracyShort>0.82</AccuracyShort>
+      <AccuracyMedium>0.62</AccuracyMedium>
+      <AccuracyLong>0.34</AccuracyLong>
+      <RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate><Mass>6</Mass><Flammability>0</Flammability>
+    </statBases>
+    <verbs><li>
+      <verbClass>Verb_Shoot</verbClass>
+      <defaultProjectile>Bullet_Rukaya_MachineCannonSentry</defaultProjectile>
+      <range>34.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+      <burstShotCount>6</burstShotCount>
+      <soundCast>Shot_Minigun</soundCast>
+      <soundCastTail>GunTail_Light</soundCastTail>
+      <muzzleFlashScale>8</muzzleFlashScale>
+    </li></verbs>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_MachineCannonSentry</defName>
+    <label>machine cannon sentry round</label>
+    <!-- 中文：自动机枪塔弹 -->
+    <graphicData><texPath>Things/Projectile/Bullet_Small</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>13</damageAmountBase>
+      <armorPenetrationBase>0.24</armorPenetrationBase>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+</Defs>

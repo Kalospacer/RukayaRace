@@ -2,8 +2,8 @@
 <Defs>
   <ThingDef ParentName="BuildingBase">
     <defName>Rukaya_Radiogram</defName>
-    <label>Rukaya radiogram</label>
-    <!-- 中文：卢卡娅电唱收音机 -->
+    <label>radiogram</label>
+    <!-- 中文：电唱收音机 -->
     <description>A radio that can play records. When powered, it provides recreation and lifts the mood of nearby listeners in the same room.</description>
     <!-- 中文翻译：一台能播放唱片的收音机。通电时可提供娱乐，并提升同房间内附近殖民者的心情。 -->
     <category>Building</category>
@@ -21,28 +21,35 @@
     <costList><WoodLog>25</WoodLog><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories><li>BuildingsJoy</li></thingCategories>
-    <placeWorkers><li>PlaceWorker_WatchArea</li><li>RukayaRace.Buildings.PlaceWorker_RukayaRadiogramRadius</li></placeWorkers>
+    <specialDisplayRadius>6</specialDisplayRadius>
     <building>
       <joyKind>Television</joyKind>
-      <watchBuildingStandDistanceRange>1~4</watchBuildingStandDistanceRange>
-      <watchBuildingStandRectWidth>5</watchBuildingStandRectWidth>
-      <watchBuildingInSameRoom>true</watchBuildingInSameRoom>
       <effectWatching>WatchingTelevision</effectWatching>
     </building>
     <comps>
       <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>80</basePowerConsumption><shortCircuitInRain>true</shortCircuitInRain></li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
-      <li Class="RukayaRace.Buildings.CompProperties_RukayaRadiogramRadius" />
     </comps>
     <statBases><MaxHitPoints>100</MaxHitPoints><WorkToBuild>1200</WorkToBuild><Mass>5</Mass><Flammability>0.5</Flammability><Beauty>2</Beauty><JoyGainFactor>1.25</JoyGainFactor></statBases>
-    <uiIconScale>1.4</uiIconScale>
+    <uiIconScale>0.8</uiIconScale>
     <uiOrder>2530</uiOrder>
   </ThingDef>
+  <JobDef>
+    <defName>Rukaya_ListenToRadiogram</defName>
+    <driverClass>RukayaRace.Buildings.JobDriver_RukayaListenToRadiogram</driverClass>
+    <reportString>listening to TargetA.</reportString>
+    <!-- 中文：正在收听TargetA。 -->
+    <joyDuration>4000</joyDuration>
+    <joyMaxParticipants>8</joyMaxParticipants>
+    <joyKind>Television</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    <isCrawlingIfDowned>false</isCrawlingIfDowned>
+  </JobDef>
   <JoyGiverDef>
     <defName>Rukaya_ListenToRadiogram</defName>
-    <giverClass>JoyGiver_WatchBuilding</giverClass>
-    <jobDef>WatchTelevision</jobDef>
+    <giverClass>RukayaRace.Buildings.JoyGiver_RukayaListenToRadiogram</giverClass>
+    <jobDef>Rukaya_ListenToRadiogram</jobDef>
     <joyKind>Television</joyKind>
     <baseChance>3.5</baseChance>
     <canDoWhileInBed>true</canDoWhileInBed>

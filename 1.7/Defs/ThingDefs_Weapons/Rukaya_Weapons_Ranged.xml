@@ -106,6 +106,23 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_Rukaya_NailGun</defName>
+    <label>industrial nail</label>
+    <!-- 中文：工业射钉 -->
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <armorPenetrationBase>0.22</armorPenetrationBase>
+      <stoppingPower>0.8</stoppingPower>
+      <speed>55</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
     <defName>Bullet_Rukaya_Revolver</defName>
     <label>police revolver bullet</label>
     <!-- 中文：警用左轮手枪弹 -->
@@ -165,8 +182,8 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>19</damageAmountBase>
-      <armorPenetrationBase>0.34</armorPenetrationBase>
+      <damageAmountBase>20</damageAmountBase>
+      <armorPenetrationBase>0.38</armorPenetrationBase>
       <stoppingPower>1.45</stoppingPower>
       <speed>76</speed>
     </projectile>
@@ -190,8 +207,8 @@
     </modExtensions>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>19</damageAmountBase>
-      <armorPenetrationBase>0.34</armorPenetrationBase>
+      <damageAmountBase>20</damageAmountBase>
+      <armorPenetrationBase>0.38</armorPenetrationBase>
       <stoppingPower>1.45</stoppingPower>
       <speed>76</speed>
     </projectile>
@@ -1464,6 +1481,48 @@
   </ThingDef>
 
   <ThingDef ParentName="Rukaya_BaseSidearm">
+    <defName>Rukaya_NailGun</defName>
+    <label>Rukaya industrial nail gun</label>
+    <!-- 中文：卢卡娅工业射钉枪 -->
+    <description>A powder-actuated construction tool that drives steel nails into structural materials with explosive cartridges. Its simple mechanism speeds fastening and assembly work, and can serve as a close-range defensive weapon in an emergency.</description>
+    <!-- 中文翻译：一种使用火药药筒将钢钉打入建筑材料的施工工具。其结构简单，能加快紧固与装配作业，危急时也可作为近距离防身武器。 -->
+    <graphicData>
+      <texPath>Rukaya/Weapon/Rukaya_NailGun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <WorkToMake>2800</WorkToMake>
+      <Mass>2.1</Mass>
+      <AccuracyTouch>0.82</AccuracyTouch>
+      <AccuracyShort>0.72</AccuracyShort>
+      <AccuracyMedium>0.3</AccuracyMedium>
+      <AccuracyLong>0.08</AccuracyLong>
+      <RangedWeapon_Cooldown>0.9</RangedWeapon_Cooldown>
+    </statBases>
+    <equippedStatOffsets>
+      <ConstructionSpeed>0.30</ConstructionSpeed>
+      <ConstructSuccessChance>0.10</ConstructSuccessChance>
+    </equippedStatOffsets>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_Rukaya_NailGun</defaultProjectile>
+        <warmupTime>0.12</warmupTime>
+        <range>16.9</range>
+        <soundCast>Shot_Revolver</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>5</muzzleFlashScale>
+      </li>
+    </verbs>
+    <weaponTags Inherit="False" />
+  </ThingDef>
+
+  <ThingDef ParentName="Rukaya_BaseSidearm">
     <defName>Rukaya_Revolver</defName>
     <label>Rukaya police revolver</label>
     <!-- 中文：卢卡娅警用左轮手枪 -->
@@ -1480,7 +1539,7 @@
       <AccuracyShort>0.62</AccuracyShort>
       <AccuracyMedium>0.38</AccuracyMedium>
       <AccuracyLong>0.18</AccuracyLong>
-      <RangedWeapon_Cooldown>1.7</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.4</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Steel>35</Steel>
@@ -1491,7 +1550,7 @@
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_Revolver</defaultProjectile>
-        <warmupTime>0.25</warmupTime>
+        <warmupTime>0.45</warmupTime>
         <range>20.9</range>
         <soundCast>Shot_Revolver</soundCast>
         <soundCastTail>GunTail_Light</soundCastTail>
@@ -1520,7 +1579,7 @@
       <AccuracyShort>0.88</AccuracyShort>
       <AccuracyMedium>0.95</AccuracyMedium>
       <AccuracyLong>0.88</AccuracyLong>
-      <RangedWeapon_Cooldown>2.0</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.35</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Steel>80</Steel>
@@ -1531,7 +1590,7 @@
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_Rifle</defaultProjectile>
-        <warmupTime>2.1</warmupTime>
+        <warmupTime>2.4</warmupTime>
         <range>41.9</range>
         <soundCast>Shot_BoltActionRifle</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
@@ -1551,8 +1610,8 @@
     <defName>Rukaya_AssaultRifle</defName>
     <label>Rukaya assault rifle</label>
     <!-- 中文：卢卡娅突击步枪 -->
-    <description>A full-length assault rifle built to Rukaya standards. It is heavier and slower to recover between bursts than human rifles, but it keeps tight groupings and strong terminal performance at longer range.</description>
-    <!-- 中文翻译：一把按卢卡娅标准打造的全尺寸突击步枪。它比人类步枪更重，点射后的复位也更慢，但拥有更紧密的弹着分布，以及更远距离上的稳定终端杀伤。 -->
+    <description>A full-length assault rifle built to Rukaya standards. Its controlled bursts combine strong terminal performance with a deliberate aim and quick recovery, while retaining dependable accuracy at longer range.</description>
+    <!-- 中文翻译：一把符合卢卡娅标准的全尺寸突击步枪。其可控点射兼具强劲终端效能与更快的连射间恢复速度，同时在较远距离仍保持可靠精度。 -->
     <graphicData>
       <texPath>Rukaya/Weapon/Rukaya_AssaultRifle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -1564,7 +1623,7 @@
       <AccuracyShort>0.78</AccuracyShort>
       <AccuracyMedium>0.74</AccuracyMedium>
       <AccuracyLong>0.66</AccuracyLong>
-      <RangedWeapon_Cooldown>2.1</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.55</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Steel>90</Steel>
@@ -1575,7 +1634,7 @@
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_AssaultRifle</defaultProjectile>
-        <warmupTime>1.35</warmupTime>
+        <warmupTime>1.425</warmupTime>
         <range>34.9</range>
         <burstShotCount>3</burstShotCount>
         <ticksBetweenBurstShots>11</ticksBetweenBurstShots>
@@ -1593,10 +1652,10 @@
     <defName>Rukaya_MarksmanRifle</defName>
     <label>Rukaya marksman rifle</label>
     <!-- 中文：卢卡娅精准射手步枪 -->
-    <description>A self-loading marksman rifle built for disciplined aimed fire at mid-to-long range. It gives up some extreme reach compared to a dedicated sniper rifle, but cycles faster and keeps strong precision with a full-power cartridge.
+    <description>A self-loading marksman rifle built for disciplined aimed fire at mid-to-long range. Its two-shot burst delivers a quick follow-up while retaining strong precision and full-power impact, with less extreme reach than a dedicated sniper rifle.
 
 Active matter mode fires incendiary marksman rifle rounds.</description>
-    <!-- 中文翻译：一把为中远距离审慎瞄准射击打造的半自动精准射手步枪。和专职狙击步枪相比，它牺牲了一部分极限射程，但换来了更快的射击循环，以及配合全威力步枪弹时依然出色的精度。
+    <!-- 中文翻译：一把为中远距离有纪律的瞄准射击打造的半自动精准射手步枪。二连发可迅速跟进射击，同时保持出色精度与全威力打击，极限射程则逊于专用狙击步枪。
 活性物质模式下，发射燃烧精准射手步枪弹药。 -->
     <graphicData>
       <texPath>Rukaya/Weapon/Rukaya_MarksmanRifle</texPath>
@@ -1609,7 +1668,7 @@ Active matter mode fires incendiary marksman rifle rounds.</description>
       <AccuracyShort>0.82</AccuracyShort>
       <AccuracyMedium>0.9</AccuracyMedium>
       <AccuracyLong>0.8</AccuracyLong>
-      <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>24</Rukaya_ActiveMatterContainer>
@@ -1619,8 +1678,10 @@ Active matter mode fires incendiary marksman rifle rounds.</description>
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_MarksmanRifle</defaultProjectile>
-        <warmupTime>1.75</warmupTime>
-        <range>38.9</range>
+        <warmupTime>1.85</warmupTime>
+        <range>40.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>9</ticksBetweenBurstShots>
         <soundCast>Shot_BoltActionRifle</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>9</muzzleFlashScale>
@@ -1641,7 +1702,7 @@ Active matter mode fires incendiary marksman rifle rounds.</description>
         <unitsPerContainer>30</unitsPerContainer>
         <maxCapacity>90</maxCapacity>
         <defaultLoad>30</defaultLoad>
-        <activeCostPerUse>3</activeCostPerUse>
+        <activeCostPerUse>2</activeCostPerUse>
         <aiModePolicy>AnyHostileTarget</aiModePolicy>
         <aiInitialLoadContainers>1</aiInitialLoadContainers>
         <aiCarryContainers>1</aiCarryContainers>
@@ -1735,7 +1796,7 @@ Active matter mode fires incendiary marksman rifle rounds.</description>
       <AccuracyShort>0.6</AccuracyShort>
       <AccuracyMedium>0.34</AccuracyMedium>
       <AccuracyLong>0.1</AccuracyLong>
-      <RangedWeapon_Cooldown>2.7</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>2.1</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>12</Rukaya_ActiveMatterContainer>
@@ -1747,7 +1808,7 @@ Active matter mode fires incendiary marksman rifle rounds.</description>
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Proj_GrenadeFrag</defaultProjectile>
-        <warmupTime>1.2</warmupTime>
+        <warmupTime>1.35</warmupTime>
         <range>18.9</range>
         <forcedMissRadius>1.5</forcedMissRadius>
         <soundCast>ThrowGrenade</soundCast>
@@ -1873,7 +1934,7 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
       <AccuracyShort>0.52</AccuracyShort>
       <AccuracyMedium>0.4</AccuracyMedium>
       <AccuracyLong>0.28</AccuracyLong>
-      <RangedWeapon_Cooldown>1.55</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.3</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>18</Rukaya_ActiveMatterContainer>
@@ -1883,7 +1944,7 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_Machinegun</defaultProjectile>
-        <warmupTime>1.7</warmupTime>
+        <warmupTime>1.95</warmupTime>
         <range>28.9</range>
         <burstShotCount>6</burstShotCount>
         <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
@@ -1938,7 +1999,7 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
       <AccuracyShort>0.25</AccuracyShort>
       <AccuracyMedium>0.25</AccuracyMedium>
       <AccuracyLong>0.18</AccuracyLong>
-      <RangedWeapon_Cooldown>1.4</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
     <equippedStatOffsets>
       <MoveSpeed>-0.25</MoveSpeed>
@@ -1952,7 +2013,7 @@ Active matter mode loads suppressive incendiary rounds. Each hit has a chance to
         <verbClass>RukayaRace.Weapons.Verb_RukayaAviationMachinegunShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_AviationMachinegun</defaultProjectile>
-        <warmupTime>2.4</warmupTime>
+        <warmupTime>2.55</warmupTime>
         <range>30.9</range>
         <burstShotCount>25</burstShotCount>
         <ticksBetweenBurstShots>4</ticksBetweenBurstShots>
@@ -2026,7 +2087,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.58</AccuracyShort>
       <AccuracyMedium>0.38</AccuracyMedium>
       <AccuracyLong>0.14</AccuracyLong>
-      <RangedWeapon_Cooldown>3.1</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>16</Rukaya_ActiveMatterContainer>
@@ -2038,7 +2099,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Rukaya_GrenadeLauncher_Grenade</defaultProjectile>
-        <warmupTime>1.7</warmupTime>
+        <warmupTime>1.95</warmupTime>
         <range>35</range>
         <forcedMissRadius>1.9</forcedMissRadius>
         <soundCast>ThrowGrenade</soundCast>
@@ -2096,7 +2157,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.44</AccuracyShort>
       <AccuracyMedium>0.32</AccuracyMedium>
       <AccuracyLong>0.16</AccuracyLong>
-      <RangedWeapon_Cooldown>4.8</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>3.8</RangedWeapon_Cooldown>
     </statBases>
     <equippedStatOffsets>
       <MoveSpeed>-0.32</MoveSpeed>
@@ -2112,7 +2173,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_RecoillessGun</defaultProjectile>
-        <warmupTime>3.2</warmupTime>
+        <warmupTime>3.7</warmupTime>
         <range>31.9</range>
         <soundCast>ThumpCannon_Fire</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
@@ -2168,7 +2229,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.74</AccuracyShort>
       <AccuracyMedium>0.68</AccuracyMedium>
       <AccuracyLong>0.58</AccuracyLong>
-      <RangedWeapon_Cooldown>2.15</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.65</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>20</Rukaya_ActiveMatterContainer>
@@ -2178,7 +2239,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_AssaultRifle</defaultProjectile>
-        <warmupTime>1.2</warmupTime>
+        <warmupTime>1.3</warmupTime>
         <range>31.9</range>
         <burstShotCount>3</burstShotCount>
         <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
@@ -2223,7 +2284,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.72</AccuracyShort>
       <AccuracyMedium>0.66</AccuracyMedium>
       <AccuracyLong>0.54</AccuracyLong>
-      <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.7</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>20</Rukaya_ActiveMatterContainer>
@@ -2233,7 +2294,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_AssaultRifle</defaultProjectile>
-        <warmupTime>1.2</warmupTime>
+        <warmupTime>1.3</warmupTime>
         <range>30.9</range>
         <burstShotCount>3</burstShotCount>
         <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
@@ -2278,7 +2339,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.84</AccuracyShort>
       <AccuracyMedium>0.82</AccuracyMedium>
       <AccuracyLong>0.72</AccuracyLong>
-      <RangedWeapon_Cooldown>2.35</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.75</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>22</Rukaya_ActiveMatterContainer>
@@ -2288,7 +2349,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_AssaultRifle</defaultProjectile>
-        <warmupTime>1.7</warmupTime>
+        <warmupTime>1.95</warmupTime>
         <range>34.9</range>
         <burstShotCount>3</burstShotCount>
         <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
@@ -2333,7 +2394,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.48</AccuracyShort>
       <AccuracyMedium>0.38</AccuracyMedium>
       <AccuracyLong>0.24</AccuracyLong>
-      <RangedWeapon_Cooldown>4.6</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>3.7</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Steel>110</Steel>
@@ -2346,7 +2407,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Rukaya_Rocket_Projectile</defaultProjectile>
-        <warmupTime>3.4</warmupTime>
+        <warmupTime>3.8</warmupTime>
         <range>31.9</range>
         <forcedMissRadius>2.2</forcedMissRadius>
         <burstShotCount>3</burstShotCount>
@@ -2385,7 +2446,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.52</AccuracyShort>
       <AccuracyMedium>0.22</AccuracyMedium>
       <AccuracyLong>0.04</AccuracyLong>
-      <RangedWeapon_Cooldown>2.8</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>28</Rukaya_ActiveMatterContainer>
@@ -2398,7 +2459,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>RukayaRace.Weapons.Verb_RukayaModeSwitchShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_PlasmaShotgun</defaultProjectile>
-        <warmupTime>1.4</warmupTime>
+        <warmupTime>1.7</warmupTime>
         <range>17.9</range>
         <burstShotCount>3</burstShotCount>
         <ticksBetweenBurstShots>2</ticksBetweenBurstShots>
@@ -2454,7 +2515,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.9</AccuracyShort>
       <AccuracyMedium>0.96</AccuracyMedium>
       <AccuracyLong>0.92</AccuracyLong>
-      <RangedWeapon_Cooldown>3.3</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>2.8</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>34</Rukaya_ActiveMatterContainer>
@@ -2465,7 +2526,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_PlasmaRailgun</defaultProjectile>
-        <warmupTime>3.4</warmupTime>
+        <warmupTime>3.8</warmupTime>
         <range>44.9</range>
         <soundCast>Shot_BoltActionRifle</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
@@ -2518,7 +2579,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.84</AccuracyShort>
       <AccuracyMedium>0.88</AccuracyMedium>
       <AccuracyLong>0.76</AccuracyLong>
-      <RangedWeapon_Cooldown>2.0</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>30</Rukaya_ActiveMatterContainer>
@@ -2529,7 +2590,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_LaserRifle</defaultProjectile>
-        <warmupTime>1.6</warmupTime>
+        <warmupTime>1.85</warmupTime>
         <range>35.9</range>
         <burstShotCount>3</burstShotCount>
         <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
@@ -2648,7 +2709,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.6</AccuracyShort>
       <AccuracyMedium>0.54</AccuracyMedium>
       <AccuracyLong>0.4</AccuracyLong>
-      <RangedWeapon_Cooldown>5.1</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>4.0</RangedWeapon_Cooldown>
     </statBases>
     <equippedStatOffsets>
       <MoveSpeed>-0.2</MoveSpeed>
@@ -2665,7 +2726,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Rukaya_ATGM_Projectile</defaultProjectile>
-        <warmupTime>3.5</warmupTime>
+        <warmupTime>3.9</warmupTime>
         <range>33.9</range>
         <forcedMissRadius>1.1</forcedMissRadius>
         <soundCast>InfernoCannon_Fire</soundCast>
@@ -2724,7 +2785,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.6</AccuracyShort>
       <AccuracyMedium>0.5</AccuracyMedium>
       <AccuracyLong>0.34</AccuracyLong>
-      <RangedWeapon_Cooldown>3.7</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>3.0</RangedWeapon_Cooldown>
     </statBases>
     <equippedStatOffsets>
       <MoveSpeed>-0.28</MoveSpeed>
@@ -2741,7 +2802,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>RukayaRace.Weapons.Verb_RukayaActiveMatterShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_AutoCannon</defaultProjectile>
-        <warmupTime>2.7</warmupTime>
+        <warmupTime>3.0</warmupTime>
         <range>31.9</range>
         <burstShotCount>2</burstShotCount>
         <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
@@ -2935,7 +2996,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.92</AccuracyShort>
       <AccuracyMedium>0.88</AccuracyMedium>
       <AccuracyLong>0.7</AccuracyLong>
-      <RangedWeapon_Cooldown>2.3</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.9</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Steel>40</Steel>
@@ -2949,7 +3010,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_Phantom</defaultProjectile>
-        <warmupTime>1.5</warmupTime>
+        <warmupTime>1.8</warmupTime>
         <range>30.9</range>
         <soundCast>Bow_Recurve</soundCast>
       </li>
@@ -2989,7 +3050,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.84</AccuracyShort>
       <AccuracyMedium>0.78</AccuracyMedium>
       <AccuracyLong>0.58</AccuracyLong>
-      <RangedWeapon_Cooldown>3.1</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>28</Rukaya_ActiveMatterContainer>
@@ -3002,7 +3063,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_Peacekeeper</defaultProjectile>
-        <warmupTime>0.45</warmupTime>
+        <warmupTime>0.7</warmupTime>
         <range>30.9</range>
         <burstShotCount>6</burstShotCount>
         <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
@@ -3030,7 +3091,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <AccuracyShort>0.8</AccuracyShort>
       <AccuracyMedium>0.76</AccuracyMedium>
       <AccuracyLong>0.68</AccuracyLong>
-      <RangedWeapon_Cooldown>2.15</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.7</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Rukaya_ActiveMatterContainer>32</Rukaya_ActiveMatterContainer>
@@ -3043,7 +3104,7 @@ Active matter mode loads arc shock grenades that search farther than the blast i
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_Rukaya_AssaultRifle</defaultProjectile>
-        <warmupTime>1.3</warmupTime>
+        <warmupTime>1.35</warmupTime>
         <range>34.9</range>
         <burstShotCount>3</burstShotCount>
         <ticksBetweenBurstShots>10</ticksBetweenBurstShots>

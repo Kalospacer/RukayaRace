@@ -4,7 +4,7 @@
   <Rukaya_DietMeatNutrition>肉食与含肉混合餐的营养吸收率：60%</Rukaya_DietMeatNutrition>
   <Rukaya_DietInfoLabel>饮食需求</Rukaya_DietInfoLabel>
   <Rukaya_DietInfoValue>偏好素食</Rukaya_DietInfoValue>
-  <Rukaya_DietInfoDescription>卢卡娅偏好素食（含奶、蛋与菌类）。食用素食可获得短暂的心情提升，超过三天未进食素食则会出现心情惩罚；肉食与含肉混合餐仅提供60%营养，且无法满足素食需求。</Rukaya_DietInfoDescription>
+  <Rukaya_DietInfoDescription>卢卡娅偏好素食（含奶、蛋与菌类）。食用素食可获得少量心情提升，食用莓果可额外小幅提升心情，食用无花果则能获得更明显的心情加成；超过三天未进食素食会出现心情惩罚，肉食与含肉混合餐仅提供60%营养，且无法满足素食需求。</Rukaya_DietInfoDescription>
   <Rukaya_DietAlertLabel>卢卡娅缺乏素食</Rukaya_DietAlertLabel>
   <Rukaya_DietAlertPawn>{0}：{1}未吃素食（心情{2}）</Rukaya_DietAlertPawn>
   <Rukaya_DietAlertDescription>以下卢卡娅已超过三天没有吃素食：\n\n{0}\n\n请为她们提供素食，以改善心情。</Rukaya_DietAlertDescription>

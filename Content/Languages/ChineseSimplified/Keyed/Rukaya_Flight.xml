@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <Rukaya_AutoTakeoffOnDraft>征召时自动起飞</Rukaya_AutoTakeoffOnDraft>
+  <Rukaya_HideInnerApparelUnderArmor>动力甲与真空服隐藏内层衣物</Rukaya_HideInnerApparelUnderArmor>
 
   <Rukaya_FlightModeCommandOn>飞行：开</Rukaya_FlightModeCommandOn>
   <Rukaya_FlightModeCommandOnDesc>征召后自动升空并保持在空中，直到关闭本开关或取消征召。\n\n接敌（存在敌人目标）时无视本开关，一律升空。\n\n需要两侧自然翼或仿生翼均完好且功能不低于 50%，饱食度不低于 10%。</Rukaya_FlightModeCommandOnDesc>

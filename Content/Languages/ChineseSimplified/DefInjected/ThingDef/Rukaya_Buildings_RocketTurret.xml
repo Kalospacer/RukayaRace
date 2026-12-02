@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_RocketTurret.label>卢卡娅火箭发射器</Rukaya_RocketTurret.label>
+  <Rukaya_RocketTurret.description>用航空火箭巢改装的火箭发射器。通电后会自动向视线内的敌人齐射高爆火箭弹，无需操作员。需要补充化合燃料，受损时可能殉爆。</Rukaya_RocketTurret.description>
+  <Rukaya_RocketTurret.comps.CompRefuelable.fuelLabel>火箭弹</Rukaya_RocketTurret.comps.CompRefuelable.fuelLabel>
+  <Rukaya_RocketTurret.comps.CompRefuelable.fuelGizmoLabel>火箭弹</Rukaya_RocketTurret.comps.CompRefuelable.fuelGizmoLabel>
+  <Rukaya_RocketTurret.comps.CompRefuelable.outOfFuelMessage>需要装填火箭弹</Rukaya_RocketTurret.comps.CompRefuelable.outOfFuelMessage>
+</LanguageData>

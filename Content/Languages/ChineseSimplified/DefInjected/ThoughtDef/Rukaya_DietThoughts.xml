@@ -6,4 +6,8 @@
   <Rukaya_VegetarianLack.stages.1.description>我已经六天没吃素食了。肉食能让我活下去，却无法满足这份渴望。</Rukaya_VegetarianLack.stages.1.description>
   <Rukaya_AteVegetarian.stages.0.label>吃了素食</Rukaya_AteVegetarian.stages.0.label>
   <Rukaya_AteVegetarian.stages.0.description>一顿素食让我舒适又满足。这才是我的身体渴望的食物。</Rukaya_AteVegetarian.stages.0.description>
+  <Rukaya_AteBerries.stages.0.label>吃了莓果</Rukaya_AteBerries.stages.0.label>
+  <Rukaya_AteBerries.stages.0.description>甘甜多汁的莓果滋味令人愉悦。</Rukaya_AteBerries.stages.0.description>
+  <Rukaya_AteFig.stages.0.label>吃了无花果</Rukaya_AteFig.stages.0.label>
+  <Rukaya_AteFig.stages.0.description>浓郁清甜的无花果正合我的口味，让我心情舒畅。</Rukaya_AteFig.stages.0.description>
 </LanguageData>

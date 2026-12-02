@@ -38,9 +38,9 @@
     <label>Rukaya naval artillery turret</label>
     <!-- 中文：卢卡娅舰炮炮塔 -->
     <description>A fixed Rukaya naval-pattern artillery turret rebuilt for ground emplacement. It acquires
-      targets on its own and throws its twin active-matter shells in tight salvos on a flat, high-velocity
-      trajectory, trading accuracy for reach, armor penetration and a wider blast than a conventional mortar.</description>
-    <!-- 中文翻译：一座由卢卡娅舰炮改装而成、用于陆上部署的固定炮塔。它能自主索敌，并以高初速平射弹道成对发射活性物质炮弹，齐射节奏紧凑；以精度为代价，换来比常规迫击炮更远的射程、更强的穿甲能力与更大的爆炸范围。 -->
+      targets on its own and fires paired active-matter shells in tight salvos along a flat, high-velocity
+      trajectory, delivering long-range strikes with strong armor penetration and a broad blast.</description>
+    <!-- 中文翻译：一座由卢卡娅舰炮改装而成、用于陆上部署的固定炮塔。它能自主索敌，并以高初速平射弹道紧凑齐射活性物质炮弹，提供远程打击、强力穿甲与大范围爆炸。 -->
     <thingClass>RukayaRace.Buildings.Building_RukayaNavalArtillery</thingClass>
     <!-- 自定义 thingClass：在 Building_TurretGun 的"炮塔顶 + 底座"之间再插一层**炮管**，
          并让炮管在开火时沿炮管轴线做直线后坐（见来源文件 Buildings/Building_RukayaNavalArtillery.cs）。

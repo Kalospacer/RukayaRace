@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Rukaya_VegetarianNeed.label>素食满足度</Rukaya_VegetarianNeed.label>
-  <Rukaya_VegetarianNeed.description>卢卡娅偏好素食（含奶、蛋与菌类）。食用素食可补满这项需求并改善心情，数日缺乏则会情绪低落；肉食与含肉混合餐的营养吸收偏低，且无法满足这项需求。</Rukaya_VegetarianNeed.description>
+  <Rukaya_VegetarianNeed.description>卢卡娅偏好素食（含奶、蛋与菌类）。食用素食可补满这项需求并带来少量心情提升，食用莓果会额外小幅提升心情，食用无花果则能获得更明显的心情加成；数日缺乏素食会情绪低落，肉食与含肉混合餐的营养吸收偏低，且无法满足这项需求。</Rukaya_VegetarianNeed.description>
 </LanguageData>

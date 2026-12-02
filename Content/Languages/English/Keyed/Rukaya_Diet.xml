@@ -8,8 +8,8 @@
   <!-- 中文：饮食需求 -->
   <Rukaya_DietInfoValue>Vegetarian preference</Rukaya_DietInfoValue>
   <!-- 中文：偏好素食 -->
-  <Rukaya_DietInfoDescription>Rukaya thrive on vegetarian food, including milk, eggs, and fungi. Eating vegetarian meals grants a short mood boost, while going more than three days without them causes mood penalties. Meat and mixed meals provide only 60% nutrition and do not satisfy this need.</Rukaya_DietInfoDescription>
-  <!-- 中文翻译：卢卡娅偏好素食（含奶、蛋与菌类）。食用素食可获得短暂的心情提升，超过三天未进食素食则会出现心情惩罚；肉食与含肉混合餐仅提供60%营养，且无法满足素食需求。 -->
+  <Rukaya_DietInfoDescription>Rukaya thrive on vegetarian food, including milk, eggs, and fungi. Eating vegetarian meals grants a modest mood boost, with berries giving a small extra boost and figs providing an even greater lift. Going more than three days without vegetarian food causes mood penalties. Meat and mixed meals provide only 60% nutrition and do not satisfy this need.</Rukaya_DietInfoDescription>
+  <!-- 中文翻译：卢卡娅偏好素食（含奶、蛋与菌类）。食用素食可获得少量心情提升，食用莓果可额外小幅提升心情，食用无花果则能获得更明显的心情加成；超过三天未进食素食会出现心情惩罚，肉食与含肉混合餐仅提供60%营养，且无法满足素食需求。 -->
   <Rukaya_DietAlertLabel>Rukaya lack vegetarian food</Rukaya_DietAlertLabel>
   <!-- 中文：卢卡娅缺乏素食 -->
   <Rukaya_DietAlertPawn>{0}: {1} without vegetarian food (mood {2})</Rukaya_DietAlertPawn>

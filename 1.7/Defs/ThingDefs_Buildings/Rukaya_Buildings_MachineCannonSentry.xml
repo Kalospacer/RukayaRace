@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>Rukaya_MachineCannonSentry</defName>
+    <label>Rukaya machine cannon sentry</label>
+    <!-- 中文：卢卡娅自动机枪塔 -->
+    <description>A compact, automated sentry armed with a Rukaya light machine gun. Its rapid, accurate fire reaches farther than a standard mini-turret and deals consistent damage against approaching threats.</description>
+    <!-- 中文翻译：一座配备卢卡娅轻机枪的紧凑型自动炮塔。它射速快、精度高、射程远于标准自动机枪塔，能持续打击接近的威胁。 -->
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_MachineCannonSentry/Rukaya_TurretBaseSmall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(1.5,1.5)</drawSize>
+      <shadowData><volume>(0.65,0.25,0.65)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Rukaya/Building/Rukaya_MachineCannonSentry/Rukaya_MachineCannonSentry_icon</uiIconPath>
+    <uiIconScale>1</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <stealable>false</stealable>
+    <size>(1,1)</size>
+    <drawHighlight>true</drawHighlight>
+    <drawHighlightOnlyForHostile>true</drawHighlightOnlyForHostile>
+    <castEdgeShadows>true</castEdgeShadows>
+    <filthLeaving>Filth_RubbleBuilding</filthLeaving>
+    <constructEffect>ConstructMetal</constructEffect>
+    <repairEffect>Repair</repairEffect>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsSecurity</li></thingCategories>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>12</Mass>
+      <Flammability>0.7</Flammability>
+      <Beauty>-10</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>100</basePowerConsumption></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks><explosiveRadius>3.9</explosiveRadius><explosiveDamageType>Bomb</explosiveDamageType><chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Stunnable"><affectedDamageDefs><li>Stun</li><li>EMP</li></affectedDamageDefs></li>
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Shots until barrel change</fuelLabel>
+        <!-- 中文：更换枪管前可射击次数 -->
+        <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
+        <!-- 中文：枪管耐久度 -->
+        <outOfFuelMessage>Needs new barrel</outOfFuelMessage>
+        <!-- 中文：需要更换枪管 -->
+        <fuelFilter><thingDefs><li>Steel</li></thingDefs></fuelFilter>
+        <fuelCapacity>60</fuelCapacity><fuelMultiplier>0.75</fuelMultiplier><initialFuelPercent>1</initialFuelPercent><autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo><minimumFueledThreshold>1</minimumFueledThreshold><consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed><fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
+      </li>
+    </comps>
+    <costList><Steel>90</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <building>
+      <combatPower>55</combatPower><ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Rukaya_Gun_MachineCannonSentry</turretGunDef>
+      <turretTopDrawSize>1.5</turretTopDrawSize>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretBurstCooldownTime>3.5</turretBurstCooldownTime>
+      <turretBurstWarmupTime>0.5</turretBurstWarmupTime>
+      <playTargetAcquiredSound>false</playTargetAcquiredSound>
+    </building>
+    <placeWorkers><li>PlaceWorker_TurretTop</li><li>PlaceWorker_ShowTurretRadius</li></placeWorkers>
+    <researchPrerequisites><li>Rukaya_Weapon_II</li></researchPrerequisites>
+    <uiOrder>2529.6</uiOrder>
+  </ThingDef>
+</Defs>

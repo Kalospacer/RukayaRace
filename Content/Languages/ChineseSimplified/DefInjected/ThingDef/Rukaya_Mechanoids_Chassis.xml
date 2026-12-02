@@ -28,6 +28,7 @@
 
   <Rukaya_MechRadar.label>卢卡娅通用机械“雷达型”</Rukaya_MechRadar.label>
   <Rukaya_MechRadar.description>搭载旋转雷达阵列的无武装支援机械体，可为友军提供瞄准辅助、标记附近敌军以配合制导武器与反隐身，并延伸所属机械师的指挥范围。</Rukaya_MechRadar.description>
+  <Rukaya_MechRadar.tools.0.label>底盘车体</Rukaya_MechRadar.tools.0.label>
 
   <!-- 具体 Def 继承的攻击部位；列表下标按 XML 继承后的顺序。 -->
   <Rukaya_MechChassis_Laser.tools.0.label>撞角挡板</Rukaya_MechChassis_Laser.tools.0.label>

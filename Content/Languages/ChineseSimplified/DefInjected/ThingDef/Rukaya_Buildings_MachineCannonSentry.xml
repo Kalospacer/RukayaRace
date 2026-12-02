@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_MachineCannonSentry.label>卢卡娅自动机枪塔</Rukaya_MachineCannonSentry.label>
+  <Rukaya_MachineCannonSentry.description>一座配备卢卡娅轻机枪的紧凑型自动炮塔。它射速快、精度高、射程远于标准自动机枪塔，能持续打击接近的威胁。</Rukaya_MachineCannonSentry.description>
+  <Rukaya_MachineCannonSentry.comps.CompRefuelable.fuelLabel>更换枪管前可射击次数</Rukaya_MachineCannonSentry.comps.CompRefuelable.fuelLabel>
+  <Rukaya_MachineCannonSentry.comps.CompRefuelable.fuelGizmoLabel>枪管耐久度</Rukaya_MachineCannonSentry.comps.CompRefuelable.fuelGizmoLabel>
+  <Rukaya_MachineCannonSentry.comps.CompRefuelable.outOfFuelMessage>需要更换枪管</Rukaya_MachineCannonSentry.comps.CompRefuelable.outOfFuelMessage>
+</LanguageData>
