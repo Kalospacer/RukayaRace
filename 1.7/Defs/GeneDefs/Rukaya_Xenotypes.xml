@@ -4,20 +4,20 @@
     <defName>Rukaya_Xenotype</defName>
     <label>Rukaya</label>
     <!-- 中文：卢卡娅种 -->
-    <description>Rukaya are nocturnal, heat-adapted near-humans with strong immunity. They have a natural aptitude for medicine, plants, research and shooting, but struggle with mining, social interaction and close combat. Their eyes see well in darkness, while sunlight slows them down. Their minds are less receptive to psychic influence.</description>
-    <!-- 中文翻译：卢卡娅种是适应夜行与炎热环境、免疫力强的近人种。她们在医疗、种植、研究和射击方面颇具天赋，但不擅长采矿、社交与近战。她们的双眼能够看清黑暗，阳光却会让她们行动迟缓。她们的心智对灵能影响较为迟钝。 -->
-    <descriptionShort>Nocturnal near-humans with strong immunity, keen medical and intellectual aptitudes, and a sensitivity to sunlight.</descriptionShort>
-    <!-- 中文翻译：免疫力强、擅长医疗与学术的夜行近人种，对阳光较为敏感。 -->
+    <description>Rukaya are nocturnal, heat-adapted near-humans with very strong immunity. They have a natural aptitude for medicine, plants, research and shooting, but struggle with mining, social interaction and close combat. Their eyes see well in darkness, while sunlight slows them down. Their minds are less receptive to psychic influence, and harsh weather unsettles them when they are outdoors.</description>
+    <!-- 中文翻译：卢卡娅种是适应夜行与炎热环境、免疫力极强的近人种。她们在医疗、种植、研究和射击方面颇具天赋，但不擅长采矿、社交与近战。她们的双眼能够看清黑暗，阳光却会让她们行动迟缓。她们的心智对灵能影响较为迟钝，在户外遭遇恶劣天气时也容易感到不适。 -->
+    <descriptionShort>Nocturnal near-humans with very strong immunity, keen medical and intellectual aptitudes, and sensitivities to sunlight and harsh weather.</descriptionShort>
+    <!-- 中文翻译：免疫力极强、擅长医疗与学术的夜行近人种，对阳光和恶劣天气较为敏感。 -->
     <iconPath>Rukaya/Genetics/Rukaya_Xenotype</iconPath>
     <inheritable>true</inheritable>
     <displayPriority>-100</displayPriority>
     <combatPowerFactor>1</combatPowerFactor>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
-    <!-- 默认激活组合代谢：-3（生理）-4（资质优势）+3（资质弱项）+4（日照/心灵）=0。 -->
+    <!-- 默认激活组合代谢：-4（生理）-4（资质优势）+3（资质弱项）+4（日照/心灵）+1（天气敏感）=0。 -->
     <genes>
       <li>DarkVision</li>
-      <li>Immunity_Strong</li>
+      <li>Immunity_SuperStrong</li>
       <li>MinTemp_SmallIncrease</li>
       <li>MaxTemp_LargeIncrease</li>
       <li>AptitudeStrong_Medicine</li>
@@ -29,6 +29,7 @@
       <li>AptitudePoor_Melee</li>
       <li>UVSensitivity_Mild</li>
       <li>PsychicAbility_Dull</li>
+      <li>Rukaya_WeatherSensitive</li>
     </genes>
   </XenotypeDef>
 </Defs>

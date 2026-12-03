@@ -10,13 +10,14 @@
       <texPath>Rukaya/Building/Rukaya_StreetLight/Rukaya_StreetLight</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>2.5</drawSize>
+      <drawOffset>(0, 0, 1.02)</drawOffset>
       <addTopAltitudeBias>true</addTopAltitudeBias>
       <shadowData>
         <volume>(0.2, 0.7, 0.2)</volume>
         <offset>(0, 0, -0.2)</offset>
       </shadowData>
     </graphicData>
-    <uiIconScale>0.75</uiIconScale>
+    <uiIconScale>0.36</uiIconScale>
     <costList>
       <Steel>50</Steel>
     </costList>

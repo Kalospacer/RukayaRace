@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Rukaya_WeatherSensitive</defName>
+    <label>weather-sensitive</label>
+    <!-- 中文：天气敏感 -->
+    <labelShortAdj>weather-sensitive</labelShortAdj>
+    <!-- 中文：天气敏感 -->
+    <description>Harsh weather unsettles carriers of this gene when they are outdoors. The worse the weather, the more their mood suffers.</description>
+    <!-- 中文翻译：携带此基因者在户外遇到恶劣天气时容易感到不适。天气越恶劣，心情受到的影响越大。 -->
+    <iconPath>Rukaya/Genetics/Rukaya_GeneWeather</iconPath>
+    <displayCategory>ResistanceAndWeakness</displayCategory>
+    <displayOrderInCategory>100</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>1</biostatMet>
+  </GeneDef>
+</Defs>

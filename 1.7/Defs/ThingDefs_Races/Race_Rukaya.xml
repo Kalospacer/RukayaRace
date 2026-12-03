@@ -19,10 +19,10 @@
 
       <ComfyTemperatureMin>13</ComfyTemperatureMin><!-- 最低适应温度-->
       <ComfyTemperatureMax>25</ComfyTemperatureMax><!-- 最高适应温度-->
-      <ImmunityGainSpeed>1.8181818</ImmunityGainSpeed><!-- 免疫力增长速度：配合强免疫×1.1，保持默认组合约200%。 -->
+      <ImmunityGainSpeed>1.8181818</ImmunityGainSpeed><!-- 免疫力增长速度：配合超免疫×1.5，默认组合约273%。 -->
       <ToxicResistance>0.2</ToxicResistance><!-- 毒素抗性-->
       <ToxicEnvironmentResistance MayRequire="Ludeon.RimWorld.Biotech">0.2</ToxicEnvironmentResistance>
-      <RestRateMultiplier>0.8</RestRateMultiplier><!-- 睡眠效率-->
+      <RestRateMultiplier>0.8</RestRateMultiplier><!-- 普通床位休息倍率；使用卢卡娅倒挂睡眠架或睡眠点时条件提升至1.0。 -->
 
       <GlobalLearningFactor>1.0</GlobalLearningFactor>
       <PsychicSensitivity>1.0</PsychicSensitivity>

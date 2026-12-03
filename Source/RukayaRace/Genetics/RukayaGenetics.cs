@@ -64,20 +64,20 @@ namespace RukayaRace.Genetics
     {
         // New pawns begin at the current version. Missing fields in old saves load as
         // zero. Per-pawn serialization also covers corpses and nested thing holders.
-        private int migrationVersion = 2;
+        private int migrationVersion = 3;
         private bool defaultMigrationPending;
 
         public override void PostExposeData()
         {
             Scribe_Values.Look(ref migrationVersion, "rukayaGeneticsVersion", 0);
             Scribe_Values.Look(ref defaultMigrationPending, "rukayaDefaultGeneticsMigrationPending", false);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && migrationVersion < 2)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && migrationVersion < 3)
                 LongEventHandler.ExecuteWhenFinished(MigrateLegacyPawn);
         }
 
         private void MigrateLegacyPawn()
         {
-            if (migrationVersion >= 2 || parent is not Pawn pawn || !RukayaGenetics.IsRukaya(pawn)) return;
+            if (migrationVersion >= 3 || parent is not Pawn pawn || !RukayaGenetics.IsRukaya(pawn)) return;
             try
             {
                 XenotypeDef xenotype = DefDatabase<XenotypeDef>.GetNamed(RukayaGenetics.XenotypeName);
@@ -107,16 +107,19 @@ namespace RukayaRace.Genetics
                 // xenogenes and other/custom xenotypes retain their selected genes.
                 if (ModsConfig.BiotechActive && pawn.genes?.Xenotype == xenotype)
                 {
-                    Gene oldImmunity = pawn.genes.Endogenes.FirstOrDefault(g => g.def.defName == "Immunity_SuperStrong");
-                    if (oldImmunity != null)
+                    Gene strongImmunity = pawn.genes.Endogenes.FirstOrDefault(g => g.def.defName == "Immunity_Strong");
+                    if (strongImmunity != null)
                     {
-                        pawn.genes.AddGene(DefDatabase<GeneDef>.GetNamed("Immunity_Strong"), xenogene: false);
-                        pawn.genes.RemoveGene(oldImmunity);
+                        if (!pawn.genes.Endogenes.Any(g => g.def.defName == "Immunity_SuperStrong"))
+                            pawn.genes.AddGene(DefDatabase<GeneDef>.GetNamed("Immunity_SuperStrong"), xenogene: false);
+                        pawn.genes.RemoveGene(strongImmunity);
                     }
                     foreach (Gene gene in pawn.genes.Endogenes.Where(g => g.def.defName == "AptitudePoor_Construction").ToList())
                         pawn.genes.RemoveGene(gene);
+                    if (!pawn.genes.Endogenes.Any(g => g.def.defName == "Rukaya_WeatherSensitive"))
+                        pawn.genes.AddGene(DefDatabase<GeneDef>.GetNamed("Rukaya_WeatherSensitive"), xenogene: false);
                 }
-                migrationVersion = 2;
+                migrationVersion = 3;
             }
             catch (Exception exception)
             {

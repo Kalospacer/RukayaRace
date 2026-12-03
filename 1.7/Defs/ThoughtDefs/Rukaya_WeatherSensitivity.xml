@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>Rukaya_WeatherSensitive</defName>
+    <workerClass>RukayaRace.Genetics.ThoughtWorker_RukayaWeatherSensitive</workerClass>
+    <requiredGenes>
+      <li>Rukaya_WeatherSensitive</li>
+    </requiredGenes>
+    <stages>
+      <li>
+        <label>unpleasant weather</label>
+        <!-- 中文：天气令人不适 -->
+        <description>The unpleasant weather puts me on edge.</description>
+        <!-- 中文翻译：令人不适的天气让我心神不宁。 -->
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>bad weather</label>
+        <!-- 中文：恶劣天气 -->
+        <description>The bad weather is wearing on me.</description>
+        <!-- 中文翻译：恶劣的天气让我愈发难受。 -->
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>terrible weather</label>
+        <!-- 中文：天气极其恶劣 -->
+        <description>The terrible weather leaves me deeply unsettled.</description>
+        <!-- 中文翻译：极其恶劣的天气让我心绪难安。 -->
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

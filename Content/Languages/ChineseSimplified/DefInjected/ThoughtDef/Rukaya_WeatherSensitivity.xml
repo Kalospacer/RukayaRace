@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rukaya_WeatherSensitive.stages.0.label>天气令人不适</Rukaya_WeatherSensitive.stages.0.label>
+  <Rukaya_WeatherSensitive.stages.0.description>令人不适的天气让我心神不宁。</Rukaya_WeatherSensitive.stages.0.description>
+  <Rukaya_WeatherSensitive.stages.1.label>恶劣天气</Rukaya_WeatherSensitive.stages.1.label>
+  <Rukaya_WeatherSensitive.stages.1.description>恶劣的天气让我愈发难受。</Rukaya_WeatherSensitive.stages.1.description>
+  <Rukaya_WeatherSensitive.stages.2.label>天气极其恶劣</Rukaya_WeatherSensitive.stages.2.label>
+  <Rukaya_WeatherSensitive.stages.2.description>极其恶劣的天气让我心绪难安。</Rukaya_WeatherSensitive.stages.2.description>
+</LanguageData>

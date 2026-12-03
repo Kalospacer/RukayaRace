@@ -2251,7 +2251,20 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     <weaponTags>
       <li>Rukaya_T2_Ranged</li>
     </weaponTags>
-    <comps>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <!-- Keep the reloadable ability component at its saved index while removing the inherited duplicate verb owner. -->
+      <li Class="CompProperties" />
+      <li Class="CompProperties_Styleable" />
+      <li Class="CompProperties_Art">
+        <nameMaker>NamerArtWeaponGun</nameMaker>
+        <descriptionMaker>ArtDescription_WeaponGun</descriptionMaker>
+        <minQualityForArtistic>Excellent</minQualityForArtistic>
+      </li>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Biocodable" />
       <li Class="CompProperties_EquippableAbilityReloadable">
         <abilityDef>Rukaya_AssaultRifleGrenade_SignalFlare</abilityDef>
         <maxCharges>2</maxCharges>
@@ -2306,7 +2319,20 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     <weaponTags>
       <li>Rukaya_T2_Ranged</li>
     </weaponTags>
-    <comps>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <!-- Keep the reloadable ability component at its saved index while removing the inherited duplicate verb owner. -->
+      <li Class="CompProperties" />
+      <li Class="CompProperties_Styleable" />
+      <li Class="CompProperties_Art">
+        <nameMaker>NamerArtWeaponGun</nameMaker>
+        <descriptionMaker>ArtDescription_WeaponGun</descriptionMaker>
+        <minQualityForArtistic>Excellent</minQualityForArtistic>
+      </li>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Biocodable" />
       <li Class="CompProperties_EquippableAbilityReloadable">
         <abilityDef>Rukaya_AssaultRifleFlame_Burner</abilityDef>
         <maxCharges>2</maxCharges>
@@ -2361,7 +2387,20 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     <weaponTags>
       <li>Rukaya_T2_Ranged</li>
     </weaponTags>
-    <comps>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <!-- Keep the reloadable ability component at its saved index while removing the inherited duplicate verb owner. -->
+      <li Class="CompProperties" />
+      <li Class="CompProperties_Styleable" />
+      <li Class="CompProperties_Art">
+        <nameMaker>NamerArtWeaponGun</nameMaker>
+        <descriptionMaker>ArtDescription_WeaponGun</descriptionMaker>
+        <minQualityForArtistic>Excellent</minQualityForArtistic>
+      </li>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Biocodable" />
       <li Class="CompProperties_EquippableAbilityReloadable">
         <abilityDef>Rukaya_AssaultRifleRadar_ScanPulse</abilityDef>
         <maxCharges>2</maxCharges>

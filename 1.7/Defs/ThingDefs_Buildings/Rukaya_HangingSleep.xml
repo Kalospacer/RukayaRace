@@ -14,7 +14,7 @@
       <drawOffset>(0,0,0.48)</drawOffset>
     </graphicData>
     <size>(1,1)</size>
-    <uiIconScale>0.90</uiIconScale>
+    <uiIconScale>0.50</uiIconScale>
     <rotatable>false</rotatable>
     <defaultPlacingRot>North</defaultPlacingRot>
     <costStuffCount>45</costStuffCount>

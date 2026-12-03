@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LampBase">
+    <defName>Rukaya_WallLight</defName>
+    <label>Rukaya wall lamp</label>
+    <!-- 中文：卢卡娅壁灯 -->
+    <description>A Rukaya wall-mounted lamp that illuminates an area using electricity.</description>
+    <!-- 中文翻译：一盏使用电力照亮周围区域的卢卡娅壁灯。 -->
+    <uiIconPath>Rukaya/Building/Rukaya_WallLight/Rukaya_WallLight_Icon</uiIconPath>
+    <uiIconScale>2</uiIconScale>
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <category>Building</category>
+    <thingClass>Building</thingClass>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <rotatable>true</rotatable>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+    </building>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_WallLight/Rukaya_WallLight</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <drawOffsetNorth>(0,0,1.0)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,-0.9)</drawOffsetSouth>
+      <drawOffsetWest>(-0.9,0,0)</drawOffsetWest>
+      <drawOffsetEast>(0.9,0,0)</drawOffsetEast>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <statBases>
+      <SellPriceFactor>0.7</SellPriceFactor>
+      <MaxHitPoints>35</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <WorkToBuild>330</WorkToBuild>
+      <Mass>2</Mass>
+    </statBases>
+    <uiOrder>2991</uiOrder>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded IsNull="True" />
+    <pathCost>0</pathCost>
+    <overrideMinifiedRot>North</overrideMinifiedRot>
+    <minifiedDrawOffset>(0,0,0.2)</minifiedDrawOffset>
+    <placeWorkers Inherit="False">
+      <li>PlaceWorker_GlowRadius</li>
+      <li>Placeworker_AttachedToWall</li>
+    </placeWorkers>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <selectable>true</selectable>
+    <repairEffect>Repair</repairEffect>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <uiIconOffset>(0,0.03)</uiIconOffset>
+    <comps Inherit="False">
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>24</basePowerConsumption>
+        <powerUpgrades>
+          <li>
+            <researchProject>ColoredLights</researchProject>
+            <factor>0.5</factor>
+          </li>
+        </powerUpgrades>
+      </li>
+      <li Class="CompProperties_Styleable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>11</glowRadius>
+        <glowColor>(214,148,94,0)</glowColor>
+        <colorPickerEnabled>true</colorPickerEnabled>
+        <darklightToggle>true</darklightToggle>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
