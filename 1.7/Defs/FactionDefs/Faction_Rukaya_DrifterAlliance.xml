@@ -19,6 +19,11 @@
         <Rukaya_Xenotype>1</Rukaya_Xenotype>
       </xenotypeChances>
     </xenotypeSet>
+    <requiredMemes MayRequire="Ludeon.RimWorld.Ideology">
+      <li MayRequire="Ludeon.RimWorld.Ideology">Structure_Ideological</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Darkness</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Collectivist</li>
+    </requiredMemes>
     <disallowedMemes MayRequire="Ludeon.RimWorld.Ideology">
       <li MayRequire="Ludeon.RimWorld.Ideology">Cannibal</li>
     </disallowedMemes>

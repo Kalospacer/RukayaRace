@@ -6,4 +6,22 @@
   <!-- 中文：敌机已被拦截 -->
   <RAV_PreEntryInterceptBody>A heavy surface-to-air missile destroyed the approaching enemy aircraft before it could begin its attack. The air raid has been stopped.</RAV_PreEntryInterceptBody>
   <!-- 中文：重型地对空导弹在敌机发动进攻前将其击落。本次空袭已被阻止。 -->
+  <Rukaya_SAMMode_AntiAir_Label>Mode: Anti-air</Rukaya_SAMMode_AntiAir_Label>
+  <!-- 中文：模式：对空拦截 -->
+  <Rukaya_SAMMode_AntiAir_Desc>Intercept hostile drop-pod raids, airborne assaults, mechanoid clusters, and enemy aircraft. Each missile reduces raid points by up to 40% (max 1600 points). Click to switch to anti-surface mode.</Rukaya_SAMMode_AntiAir_Desc>
+  <!-- 中文翻译：拦截敌方空投突袭、空降袭击、机械族集群与敌方战机。每枚导弹最多削减 40% 袭击点数（单发上限 1600 点）。点击切换为对地打击模式。 -->
+  <Rukaya_SAMMode_AntiSurface_Label>Mode: Anti-surface</Rukaya_SAMMode_AntiSurface_Label>
+  <!-- 中文：模式：对地打击 -->
+  <Rukaya_SAMMode_AntiSurface_Desc>Strike approaching hostile ground raids before they reach the map. Each missile reduces raid points by up to 20% (max 800 points). Click to switch to anti-air mode.</Rukaya_SAMMode_AntiSurface_Desc>
+  <!-- 中文翻译：对来袭的敌方陆路部队实施远距提前打击。每枚导弹最多削减 20% 袭击点数（单发上限 800 点）。点击切换为对空拦截模式。 -->
+  <Rukaya_SAMMode_Inspect>Targeting mode: {0}</Rukaya_SAMMode_Inspect>
+  <!-- 中文：拦截模式：{0} -->
+  <Rukaya_SAMMode_AntiAir_Short>Anti-air</Rukaya_SAMMode_AntiAir_Short>
+  <!-- 中文：对空拦截 -->
+  <Rukaya_SAMMode_AntiSurface_Short>Anti-surface</Rukaya_SAMMode_AntiSurface_Short>
+  <!-- 中文：对地打击 -->
+  <Rukaya_SAMIntercept_AntiAir_Msg>Surface-to-air missiles shot down part of the incoming enemy force.</Rukaya_SAMIntercept_AntiAir_Msg>
+  <!-- 中文：防空导弹提前击落了部分敌军 -->
+  <Rukaya_SAMIntercept_AntiSurface_Msg>Surface-to-air missiles destroyed part of the approaching enemy force.</Rukaya_SAMIntercept_AntiSurface_Msg>
+  <!-- 中文：防空导弹摧毁了途中的部分敌军 -->
 </LanguageData>

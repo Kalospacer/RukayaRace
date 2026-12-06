@@ -68,14 +68,14 @@ public static class AttackApproach
         }
         return best;
     }
-    public static List<Vector3> PlanEntry(Vector3 from, float yaw, Vector3 to, float finalYaw, Map map)
+    public static List<Vector3> PlanEntry(Vector3 from, float yaw, Vector3 to, float finalYaw, Map map, int safeMargin = 12)
     {
         List<Vector3> best = null; float bestLength = float.MaxValue;
         foreach (float extension in new[] { 0f, 4, 8, 12, 18, 24, 32 })
         {
             Vector3 join = to - AV.Dir(finalYaw) * extension;
-            if (!AV.SafeAir(join.ToIntVec3(), map, 12)) continue;
-            List<Vector3> path = Plan(from, yaw, join, finalYaw, map);
+            if (!AV.SafeAir(join.ToIntVec3(), map, safeMargin)) continue;
+            List<Vector3> path = Plan(from, yaw, join, finalYaw, map, 10f, safeMargin);
             if (path == null) continue;
             if (extension > 0) path.Add(to);
             float length = Length(from, path);
@@ -84,12 +84,12 @@ public static class AttackApproach
         }
         return best;
     }
-    public static List<Vector3> Plan(Vector3 from, float yaw, Vector3 to, float finalYaw, Map map, float radius = 10f)
+    public static List<Vector3> Plan(Vector3 from, float yaw, Vector3 to, float finalYaw, Map map, float radius = 10f, int safeMargin = 12)
     {
         if (AV.Distance(from, to) < 0.001f && Mathf.Abs(Mathf.DeltaAngle(yaw, finalYaw)) < 0.01f) return new() { to };
         float directYaw = (to - from).AngleFlat();
         if (Mathf.Abs(Mathf.DeltaAngle(yaw, directYaw)) < 0.005f && Mathf.Abs(Mathf.DeltaAngle(finalYaw, directYaw)) < 0.005f
-            && AV.SafeAir(from.ToIntVec3(), map, 12) && AV.SafeAir(to.ToIntVec3(), map, 12)) return new() { to };
+            && AV.SafeAir(from.ToIntVec3(), map, safeMargin) && AV.SafeAir(to.ToIntVec3(), map, safeMargin)) return new() { to };
         double theta = Math.Atan2(to.z - from.z, to.x - from.x);
         double a = Mod(Math.PI / 2 - yaw * Math.PI / 180 - theta);
         double b = Mod(Math.PI / 2 - finalYaw * Math.PI / 180 - theta);
@@ -129,7 +129,7 @@ public static class AttackApproach
                     path.Add(pos);
                 }
             }
-            if (AV.Distance(pos, to) > 0.05f || path.Any(p => !AV.SafeAir(p.ToIntVec3(), map, 12))) continue;
+            if (AV.Distance(pos, to) > 0.05f || path.Any(p => !AV.SafeAir(p.ToIntVec3(), map, safeMargin))) continue;
             if (path.Count == 0) path.Add(to); else path[^1] = to;
             return path;
         }

@@ -55,7 +55,6 @@
     <designationCategory>Rukaya_Buildings</designationCategory>
     <designationHotKey>Misc12</designationHotKey>
     <placeWorkers>
-      <li>PlaceWorker_ReportWorkSpeedPenalties</li>
       <li>PlaceWorker_ShowFacilitiesConnections</li>
       <li>PlaceWorker_PreventInteractionSpotOverlap</li>
     </placeWorkers>
@@ -81,9 +80,6 @@
       <ComponentIndustrial>10</ComponentIndustrial>
     </costList>
     <comps>
-      <li Class="CompProperties_ReportWorkSpeed">
-        <workSpeedStat>WorkTableWorkSpeedFactor</workSpeedStat>
-      </li>
       <li Class="CompProperties_AffectedByFacilities">
         <linkableFacilities>
           <li>ToolCabinet</li>

@@ -46,6 +46,14 @@ public static class AV
         _ => 5
     };
 
+    // Taxiway & runway shoulder clearance matches each aircraft class's minimum runway width (7 / 9 / 13).
+    public static int TaxiClearanceFor(PadSize size) => size switch
+    {
+        PadSize.Small => 3,
+        PadSize.Large => 6,
+        _ => 4
+    };
+
     public static string PadSizeName(PadSize size) => size switch
     {
         PadSize.Small => "小型停机坪（9×9）",
@@ -70,6 +78,13 @@ public static class AV
     public static void Say(string text)
     {
         Messages.Message(text, MessageTypeDefOf.RejectInput, false);
+    }
+    public static void SayAt(string text, Map map, IntVec3 cell, MessageTypeDef type = null)
+    {
+        if (map != null && cell.IsValid && cell.InBounds(map))
+            Messages.Message(text, new TargetInfo(cell, map), type ?? MessageTypeDefOf.RejectInput, false);
+        else
+            Messages.Message(text, type ?? MessageTypeDefOf.RejectInput, false);
     }
     public static Texture2D Icon(string path) => ContentFinder<Texture2D>.Get(path);
     public static string Inspect(string original, string extra) => string.IsNullOrWhiteSpace(original) ? extra : original.TrimEnd() + "\n" + extra;
@@ -175,10 +190,57 @@ public static class AV
         return true;
     }
 
+    public static IntVec3 FindFirstBlockedCell(IntVec3 center, Map map, int radius, Aircraft self = null, bool roof = true)
+    {
+        if (map == null) return IntVec3.Invalid;
+        if (radius <= 0) return CellClearSingle(center, map, self, roof) ? IntVec3.Invalid : center;
+        int minX = center.x - radius, maxX = center.x + radius;
+        int minZ = center.z - radius, maxZ = center.z + radius;
+        for (int z = minZ; z <= maxZ; z++)
+            for (int x = minX; x <= maxX; x++)
+            {
+                IntVec3 c = new IntVec3(x, 0, z);
+                if (!CellClearSingle(c, map, self, roof)) return c;
+            }
+        return IntVec3.Invalid;
+    }
+
+    public static string BlockDescription(Map map, IntVec3 c, Aircraft self = null)
+    {
+        if (map == null || !c.IsValid || !c.InBounds(map)) return "地图边界外";
+        if (c.Fogged(map)) return $"未探索区域 {c}";
+        if (c.Roofed(map)) return $"屋顶 {c}";
+        Thing t = c.GetThingList(map).FirstOrDefault(t => t != self && (t is Aircraft p && !p.Airborne || t is Plant plant && plant.def.plant.IsTree || t.def.category == ThingCategory.Building && t is not ParkingPad && t.def.fillPercent > 0.1f));
+        if (t != null) return $"{t.LabelCap} {c}";
+        TerrainDef terrain = c.GetTerrain(map);
+        if (!c.Walkable(map) || terrain == null || !terrain.affordances.Contains(TerrainAffordanceDefOf.Light))
+            return $"地形({terrain?.LabelCap.ToString() ?? "不可通行"}) {c}";
+        return $"阻挡物 {c}";
+    }
+
+    public static IntVec3 FindTaxiBlocker(Map map, IntVec3 from, IntVec3 to, Aircraft plane, int? clearanceOverride = null)
+    {
+        if (map == null) return IntVec3.Invalid;
+        int radius = clearanceOverride ?? plane?.TaxiClearance ?? 4;
+        IntVec3 b = FindFirstBlockedCell(from, map, radius, plane);
+        if (b.IsValid) return b;
+        b = FindFirstBlockedCell(to, map, radius, plane);
+        if (b.IsValid) return b;
+        int steps = Math.Max(1, Mathf.CeilToInt(from.DistanceTo(to)));
+        for (int i = 1; i < steps; i++)
+        {
+            float t = (float)i / steps;
+            IntVec3 sample = new IntVec3(Mathf.RoundToInt(Mathf.Lerp(from.x, to.x, t)), 0, Mathf.RoundToInt(Mathf.Lerp(from.z, to.z, t)));
+            b = FindFirstBlockedCell(sample, map, radius, plane);
+            if (b.IsValid) return b;
+        }
+        return IntVec3.Invalid;
+    }
+
     public static List<IntVec3> TaxiPath(Map map, IntVec3 from, IntVec3 to, Aircraft plane, int? clearanceOverride = null)
     {
         int width = map.Size.x, height = map.Size.z;
-        int radius = clearanceOverride ?? plane?.Clearance ?? 5;
+        int radius = clearanceOverride ?? plane?.TaxiClearance ?? 4;
         // Per-cell cache: 0 = unknown, 1 = clear, 2 = blocked. Eliminates redundant GetThingList scans across overlapping 11x11 footprints.
         byte[] cellClear = new byte[width * height];
         bool IsFootprintClear(IntVec3 center)
@@ -310,8 +372,11 @@ public class RunwayZone : Zone
         return supported.Count == 0 ? "无（尺寸不足，最小需 7×34 格）" : string.Join("、", supported);
     }
 
-    public string Error(Aircraft plane)
+    public string Error(Aircraft plane) => Error(plane, out _);
+
+    public string Error(Aircraft plane, out IntVec3 blockedCell)
     {
+        blockedCell = IntVec3.Invalid;
         CellRect r = Rect;
         if (reserved != null && (!reserved.Spawned || reserved.Destroyed || reserved.State == FlightState.Parked)) reserved = null;
         if (reserved != null && reserved != plane) return "跑道已被其他飞机预留";
@@ -324,21 +389,25 @@ public class RunwayZone : Zone
                 ? $"跑道尺寸不足，{plane.def.label}需要至少 {minW}×{minL} 格"
                 : $"跑道必须是至少 {MinBaseWidth}×{MinBaseLength} 格的完整矩形";
         IntVec3 start = Start, end = End;
-        if (!AV.SafeAir(start, Map, 18) || !AV.SafeAir(end, Map, 18)) return "跑道距地图边缘不足 18 格";
+        if (!AV.SafeAir(start, Map, 16) || !AV.SafeAir(end, Map, 16)) return "跑道端点距地图边缘不足 16 格";
         CellRect expanded = r.ExpandedBy(1);
         for (int z = expanded.minZ; z <= expanded.maxZ; z++)
             for (int x = expanded.minX; x <= expanded.maxX; x++)
             {
                 IntVec3 c = new IntVec3(x, 0, z);
-                if (c.InBounds(Map) && !AV.Clear(c, Map, 0, plane)) return "跑道阻挡：" + BlockDescription(c, plane);
+                if (c.InBounds(Map) && !AV.Clear(c, Map, 0, plane))
+                {
+                    blockedCell = c;
+                    return "跑道阻挡：" + BlockDescription(c, plane);
+                }
             }
-        if (plane != null)
+        int clearance = plane?.TaxiClearance ?? MaxSupportedTaxiClearance();
+        if (clearance > 0)
         {
             bool alongZ = r.Height >= r.Width;
             IntVec3 direction = alongZ ? IntVec3.North : IntVec3.East;
             IntVec3 begin = alongZ ? (start.z < end.z ? start : end) : (start.x < end.x ? start : end);
             int length = Mathf.Abs(end.x - start.x) + Mathf.Abs(end.z - start.z);
-            int clearance = plane.Clearance;
             // Check shoulder/end clearance using the bounding rectangle of all swept cells once rather than overlapping checks per step.
             int minX = Math.Min(begin.x, begin.x + direction.x * length) - clearance;
             int maxX = Math.Max(begin.x, begin.x + direction.x * length) + clearance;
@@ -346,9 +415,26 @@ public class RunwayZone : Zone
             int maxZ = Math.Max(begin.z, begin.z + direction.z * length) + clearance;
             for (int z = minZ; z <= maxZ; z++)
                 for (int x = minX; x <= maxX; x++)
-                    if (!AV.Clear(new IntVec3(x, 0, z), Map, 0, plane)) return "跑道肩部或端部净空不足";
+                {
+                    IntVec3 c = new IntVec3(x, 0, z);
+                    if (!AV.Clear(c, Map, 0, plane))
+                    {
+                        blockedCell = c;
+                        return "跑道肩部或端部净空不足：" + BlockDescription(c, plane);
+                    }
+                }
         }
         return null;
+    }
+    private int MaxSupportedTaxiClearance()
+    {
+        CellRect r = Rect;
+        if (CellCount != r.Area) return 0;
+        int w = Math.Min(r.Width, r.Height), l = Math.Max(r.Width, r.Height);
+        if (w >= 13 && l >= 54) return AV.TaxiClearanceFor(PadSize.Large);
+        if (w >= 9 && l >= 46) return AV.TaxiClearanceFor(PadSize.Medium);
+        if (w >= 7 && l >= 34) return AV.TaxiClearanceFor(PadSize.Small);
+        return 0;
     }
     public IEnumerable<IntVec3> ClearanceCells => Rect.ExpandedBy(1).Cells.Where(c => c.InBounds(Map));
     public List<IntVec3> BlockedCells(Aircraft plane = null)
@@ -542,9 +628,11 @@ public class PlaceWorker_Aircraft : PlaceWorker
 public class PlaceWorker_ParkingPad : PlaceWorker
 {
     private Map previewMap;
-    private IntVec3 previewPosition, previewStart;
+    private IntVec3 previewPosition, previewStart, previewLandingEnd;
     private ThingDef previewDef;
     private List<IntVec3> path;
+    private List<IntVec3> returnPath;
+    private IntVec3 blockedCell = IntVec3.Invalid;
     private float nextRefresh;
     public RunwayZone PreviewRunway { get; private set; }
     public IReadOnlyList<IntVec3> PreviewPath => path;
@@ -552,10 +640,20 @@ public class PlaceWorker_ParkingPad : PlaceWorker
     {
         RunwayZone nearest = AV.NearestRunway(map, position);
         IntVec3 start = nearest?.Start ?? IntVec3.Invalid;
-        if (previewMap == map && previewPosition == position && previewDef == padDef && PreviewRunway == nearest && previewStart == start && Time.realtimeSinceStartup < nextRefresh) return;
-        previewMap = map; previewPosition = position; previewDef = padDef; previewStart = start; PreviewRunway = nearest; nextRefresh = Time.realtimeSinceStartup + 0.5f;
-        int clearance = AV.ClearanceFor(AV.PadSizeOf(padDef));
-        path = nearest == null || !AV.Clear(position, map, clearance) ? null : AV.TaxiPath(map, position, start, null, clearance);
+        IntVec3 landEnd = nearest?.LandingEnd ?? IntVec3.Invalid;
+        if (previewMap == map && previewPosition == position && previewDef == padDef && PreviewRunway == nearest && previewStart == start && previewLandingEnd == landEnd && Time.realtimeSinceStartup < nextRefresh) return;
+        previewMap = map; previewPosition = position; previewDef = padDef; previewStart = start; previewLandingEnd = landEnd; PreviewRunway = nearest; nextRefresh = Time.realtimeSinceStartup + 0.5f;
+        PadSize padSize = AV.PadSizeOf(padDef);
+        int padClearance = AV.ClearanceFor(padSize);
+        int taxiClearance = AV.TaxiClearanceFor(padSize);
+        blockedCell = IntVec3.Invalid;
+        if (nearest == null) { path = null; returnPath = null; return; }
+        IntVec3 padBlock = AV.FindFirstBlockedCell(position, map, padClearance);
+        if (padBlock.IsValid) { path = null; returnPath = null; blockedCell = padBlock; return; }
+        path = AV.TaxiPath(map, position, start, null, taxiClearance);
+        returnPath = AV.TaxiPath(map, landEnd, position, null, taxiClearance);
+        if (path == null) blockedCell = AV.FindTaxiBlocker(map, position, start, null, taxiClearance);
+        else if (returnPath == null) blockedCell = AV.FindTaxiBlocker(map, landEnd, position, null, taxiClearance);
     }
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing thing = null)
     {
@@ -570,6 +668,10 @@ public class PlaceWorker_ParkingPad : PlaceWorker
         if (PreviewRunway == null) return;
         if (path == null) AV.Line(AV.Flat(center), AV.Flat(PreviewRunway.Start), SimpleColor.Red);
         else AV.DrawPath(path, AV.Flat(center), SimpleColor.Cyan);
+        if (returnPath == null) AV.Line(AV.Flat(PreviewRunway.LandingEnd), AV.Flat(center), SimpleColor.Red);
+        else if (PreviewRunway.LandingEnd != PreviewRunway.Start) AV.DrawPath(returnPath, AV.Flat(PreviewRunway.LandingEnd), SimpleColor.Green);
+        if (blockedCell.IsValid && blockedCell.InBounds(map))
+            GenDraw.DrawFieldEdges(new List<IntVec3> { blockedCell }, Color.red);
     }
     public override void DrawPlaceMouseAttachments(float curX, ref float curY, BuildableDef def, IntVec3 center, Rot4 rot)
     {
@@ -577,12 +679,20 @@ public class PlaceWorker_ParkingPad : PlaceWorker
         ThingDef padDef = def as ThingDef;
         UpdatePreview(Find.CurrentMap, center, padDef);
         PadSize padSize = AV.PadSizeOf(padDef);
-        int clearance = AV.ClearanceFor(padSize);
-        int corridorWidth = clearance * 2 + 1;
+        int corridorWidth = AV.TaxiClearanceFor(padSize) * 2 + 1;
         DrawTextLine(curX, ref curY, $"{AV.PadSizeName(padSize)}  ·  机头朝向：{ParkingPad.HeadingName(rot)}");
-        DrawTextLine(curX, ref curY, PreviewRunway == null
-            ? (padSize == PadSize.Small ? "无跑道（轻型战斗机可垂直起降）" : "无跑道（需划定跑道区）")
-            : path == null ? $"滑行通道受阻（需{corridorWidth}格宽净空）" : $"最近跑道：{PreviewRunway.label}；滑行通道可用");
+        string statusLine;
+        if (PreviewRunway == null)
+            statusLine = padSize == PadSize.Small ? "无跑道（轻型战斗机可垂直起降）" : "无跑道（需划定跑道区）";
+        else if (path == null && returnPath == null)
+            statusLine = $"起飞与降落滑行通道受阻（需{corridorWidth}格宽净空）：{AV.BlockDescription(Find.CurrentMap, blockedCell)}";
+        else if (path == null)
+            statusLine = $"起飞滑行通道受阻（需{corridorWidth}格宽净空）：{AV.BlockDescription(Find.CurrentMap, blockedCell)}";
+        else if (returnPath == null)
+            statusLine = $"降落回坪通道受阻（需{corridorWidth}格宽净空）：{AV.BlockDescription(Find.CurrentMap, blockedCell)}";
+        else
+            statusLine = $"最近跑道：{PreviewRunway.label}；起降滑行通道均可用";
+        DrawTextLine(curX, ref curY, statusLine);
     }
 }
 
@@ -592,11 +702,15 @@ public class ParkingPad : Building
     public Aircraft reserved;
     public RunwayZone runway;
     private List<IntVec3> previewPath;
+    private List<IntVec3> previewReturnPath;
+    private IntVec3 previewBlockedCell = IntVec3.Invalid;
     private int previewTick = -99999;
     private IntVec3 previewStart;
+    private IntVec3 previewLandingEnd;
     private Aircraft previewPlane;
     public PadSize PadSize => AV.PadSizeOf(def);
     public int PadClearance => AV.ClearanceFor(PadSize);
+    public int PadTaxiClearance => AV.TaxiClearanceFor(PadSize);
     public bool Supports(Aircraft plane) => plane == null || PadSize >= plane.RequiredPadSize;
     public float Heading => Rotation.AsAngle;
     public static string HeadingName(Rot4 rot) => rot.AsInt switch { 0 => "北", 1 => "东", 2 => "南", _ => "西" };
@@ -679,13 +793,22 @@ public class ParkingPad : Building
         RunwayZone z = runway != null && Map.zoneManager.AllZones.Contains(runway) ? runway : AV.NearestRunway(Map, Position);
         if (z == null || z.CellCount == 0) return;
         Aircraft p = bound;
-        if (Find.TickManager.TicksGame - previewTick > 120 || previewStart != z.Start || previewPlane != p)
+        if (Find.TickManager.TicksGame - previewTick > 60 || previewStart != z.Start || previewLandingEnd != z.LandingEnd || previewPlane != p)
         {
-            previewTick = Find.TickManager.TicksGame; previewStart = z.Start; previewPlane = p;
-            previewPath = AV.TaxiPath(Map, Position, z.Start, p, p == null ? PadClearance : null);
+            previewTick = Find.TickManager.TicksGame; previewStart = z.Start; previewLandingEnd = z.LandingEnd; previewPlane = p;
+            int? clearanceOverride = p == null ? PadTaxiClearance : null;
+            previewPath = AV.TaxiPath(Map, Position, z.Start, p, clearanceOverride);
+            previewReturnPath = AV.TaxiPath(Map, z.LandingEnd, Position, p, clearanceOverride);
+            previewBlockedCell = IntVec3.Invalid;
+            if (previewPath == null) previewBlockedCell = AV.FindTaxiBlocker(Map, Position, z.Start, p, clearanceOverride);
+            else if (previewReturnPath == null) previewBlockedCell = AV.FindTaxiBlocker(Map, z.LandingEnd, Position, p, clearanceOverride);
         }
         if (previewPath == null) AV.Line(DrawPos, AV.Flat(z.Start), SimpleColor.Red);
         else AV.DrawPath(previewPath, DrawPos, SimpleColor.Cyan);
+        if (previewReturnPath == null) AV.Line(AV.Flat(z.LandingEnd), DrawPos, SimpleColor.Red);
+        else if (z.LandingEnd != z.Start) AV.DrawPath(previewReturnPath, AV.Flat(z.LandingEnd), SimpleColor.Green);
+        if (previewBlockedCell.IsValid && previewBlockedCell.InBounds(Map))
+            GenDraw.DrawFieldEdges(new List<IntVec3> { previewBlockedCell }, Color.red);
     }
     public bool Available(Aircraft plane)
     {
@@ -735,6 +858,92 @@ public class AircraftTransporter : CompTransporter
     {
         if (parent is Aircraft p && p.State != FlightState.Parked) yield break;
         foreach (Gizmo g in base.CompGetGizmosExtra()) yield return g;
+    }
+    public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
+    {
+        if (parent is not Aircraft plane || plane.State != FlightState.Parked || plane.Faction != Faction.OfPlayer) yield break;
+        if (selPawn == null || !selPawn.IsColonistPlayerControlled || selPawn.Downed) yield break;
+        if (!selPawn.CanReach(parent, Verse.AI.PathEndMode.Touch, Danger.Deadly))
+        {
+            yield return new FloatMenuOption($"登上 {plane.LabelCap}（无法到达）", null);
+            yield break;
+        }
+        int currentPawns = innerContainer.OfType<Pawn>().Count();
+        if (currentPawns >= plane.Seats)
+        {
+            yield return new FloatMenuOption($"登上 {plane.LabelCap}（席位已满 {currentPawns}/{plane.Seats}）", null);
+            yield break;
+        }
+        float pawnMass = selPawn.GetStatValue(StatDefOf.Mass);
+        if (MassUsage + pawnMass > plane.CargoCapacity || MassUsage + pawnMass + plane.MountWeight > plane.TakeoffLimit)
+        {
+            yield return new FloatMenuOption($"登上 {plane.LabelCap}（超重）", null);
+            yield break;
+        }
+        bool willBeCrew = Aircraft.IsEligiblePilot(selPawn) && plane.GetEffectiveCrew().Count < plane.CrewRequired;
+        string label = willBeCrew ? $"登上 {plane.LabelCap}（担任机组）" : $"登上 {plane.LabelCap}（作为乘客）";
+        yield return new FloatMenuOption(label, () =>
+        {
+            if (willBeCrew) plane.EnsureAssignedPilotIfSlotOpen(selPawn);
+            if (!LoadingInProgressOrReadyToLaunch)
+                TransporterUtility.InitiateLoading(Gen.YieldSingle<CompTransporter>(this));
+            Verse.AI.Job job = JobMaker.MakeJob(JobDefOf.EnterTransporter, parent);
+            selPawn.jobs.TryTakeOrderedJob(job, Verse.AI.JobTag.Misc);
+        });
+    }
+    public override IEnumerable<FloatMenuOption> CompMultiSelectFloatMenuOptions(IEnumerable<Pawn> selPawns)
+    {
+        if (parent is not Aircraft plane || plane.State != FlightState.Parked || plane.Faction != Faction.OfPlayer) yield break;
+        List<Pawn> reachable = new();
+        foreach (Pawn selPawn in selPawns)
+        {
+            if (selPawn == null || !selPawn.IsColonistPlayerControlled || selPawn.Downed || selPawn.Dead || !selPawn.Spawned) continue;
+            if (selPawn.CanReach(parent, Verse.AI.PathEndMode.Touch, Danger.Deadly))
+                reachable.Add(selPawn);
+        }
+        if (reachable.Count == 0)
+        {
+            yield return new FloatMenuOption($"登上 {plane.LabelCap}（无法到达）", null);
+            yield break;
+        }
+        int currentPawns = innerContainer.OfType<Pawn>().Count();
+        int freeSeats = plane.Seats - currentPawns;
+        if (freeSeats <= 0)
+        {
+            yield return new FloatMenuOption($"登上 {plane.LabelCap}（席位已满 {currentPawns}/{plane.Seats}）", null);
+            yield break;
+        }
+        List<Pawn> toBoard = new();
+        float accMass = MassUsage;
+        for (int i = 0; i < reachable.Count && toBoard.Count < freeSeats; i++)
+        {
+            float m = reachable[i].GetStatValue(StatDefOf.Mass);
+            if (accMass + m > plane.CargoCapacity || accMass + m + plane.MountWeight > plane.TakeoffLimit) continue;
+            accMass += m;
+            toBoard.Add(reachable[i]);
+        }
+        if (toBoard.Count == 0)
+        {
+            yield return new FloatMenuOption($"登上 {plane.LabelCap}（超重）", null);
+            yield break;
+        }
+        string label = toBoard.Count < reachable.Count
+            ? $"登上 {plane.LabelCap}（安排 {toBoard.Count}/{reachable.Count} 人，剩余席位/载重受限）"
+            : $"登上 {plane.LabelCap}（{toBoard.Count} 人）";
+        yield return new FloatMenuOption(label, () =>
+        {
+            if (!LoadingInProgressOrReadyToLaunch)
+                TransporterUtility.InitiateLoading(Gen.YieldSingle<CompTransporter>(this));
+            for (int i = 0; i < toBoard.Count; i++)
+            {
+                Pawn pawn = toBoard[i];
+                if (pawn == null || !pawn.Spawned || pawn.Downed || pawn.Dead) continue;
+                if (!pawn.CanReach(parent, Verse.AI.PathEndMode.Touch, Danger.Deadly)) continue;
+                plane.EnsureAssignedPilotIfSlotOpen(pawn);
+                Verse.AI.Job job = JobMaker.MakeJob(JobDefOf.EnterTransporter, parent);
+                pawn.jobs.TryTakeOrderedJob(job, Verse.AI.JobTag.Misc);
+            }
+        });
     }
 }
 public class AircraftTransporterProps : CompProperties_Transporter

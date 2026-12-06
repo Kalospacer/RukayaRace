@@ -20,7 +20,7 @@
       </shadowData>
     </graphicData>
     <uiIconPath>Rukaya/Building/Rukaya_RocketTurret/Rukaya_RocketTurret_icon</uiIconPath>
-    <uiIconScale>1.25</uiIconScale>
+    <uiIconScale>1</uiIconScale>
     <altitudeLayer>Building</altitudeLayer>
     <rotatable>false</rotatable>
     <stealable>false</stealable>

@@ -7,7 +7,7 @@ public static class AviationArt
     public const string Commands = "Rukaya/UI/Aviation/";
     public const string Chemfuel = "Things/Item/Resource/Chemfuel";
     public const string ArrivalMode = Commands + "Rukaya_Aerial_ArriveMode";
-    public const string Move = "Things/Mote/FeedbackGoto";
+    public const string Move = Commands + "Rukaya_Takeoff";
     public const string ReturnHome = "UI/Designators/HomeAreaOn";
     public const string Trade = "UI/Commands/Trade";
     public static string Command(string name) => Commands + "Rukaya_" + name;

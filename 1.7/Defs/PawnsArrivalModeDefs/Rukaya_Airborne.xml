@@ -74,4 +74,27 @@
       </zPositionCurve>
     </skyfaller>
   </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>Rukaya_AirborneCargoDrop</defName>
+    <label>airdropped cargo</label>
+    <!-- 中文：空投物资 -->
+    <thingClass>RukayaAviation.Skyfaller_RukayaCargoDrop</thingClass>
+    <skyfaller>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>0</motesPerCell>
+      <ticksToImpactRange>70~100</ticksToImpactRange>
+      <movementType>Decelerate</movementType>
+      <shadowSize>0.6</shadowSize>
+      <angleCurve>
+        <points><li>(0, -90)</li><li>(1, -90)</li></points>
+      </angleCurve>
+      <speedCurve>
+        <points><li>(0, 0.10)</li><li>(1, 0.03)</li></points>
+      </speedCurve>
+      <zPositionCurve>
+        <points><li>(0, 0)</li><li>(1, 0)</li></points>
+      </zPositionCurve>
+    </skyfaller>
+  </ThingDef>
 </Defs>

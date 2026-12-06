@@ -39,10 +39,10 @@ namespace RukayaRace.AirDefense
         public SoundDef launchSound;
         /// <summary>
         /// 发射一枚拦截弹消耗的燃料量。单位是宿主 CompRefuelable 的内部单位：
-        /// 按当前口径（2026-10-08 需求方确认）1 个 Rukaya_ActiveMatterContainer = 1 点，
-        /// 所以默认值 30 = 一枚导弹 = 30 个容器。
+        /// 1 个 Rukaya_ActiveMatterContainer = 1 点，
+        /// 所以默认值 45 = 一枚导弹 = 45 个容器。
         /// </summary>
-        public float fuelPerMissile = 30f;
+        public float fuelPerMissile = 45f;
 
         /// <summary>
         /// 架上「待发弹」贴图中心相对**建筑贴图画布中心**的额外偏移（游戏格）。

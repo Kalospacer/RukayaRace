@@ -68,11 +68,13 @@
         </powerUpgrades>
       </li>
       <li Class="CompProperties_Styleable" />
-      <li Class="CompProperties_Glower">
+      <li Class="RukayaRace.Buildings.CompProperties_RukayaGlower">
         <glowRadius>11</glowRadius>
-        <glowColor>(214,148,94,0)</glowColor>
+        <glowColor>(194,228,234,0)</glowColor>
+        <normalGlowColor>(194,228,234,0)</normalGlowColor>
+        <darklightGlowColor>(78,226,229,0)</darklightGlowColor>
         <colorPickerEnabled>true</colorPickerEnabled>
-        <darklightToggle>true</darklightToggle>
+        <rukayaDarklightToggle>true</rukayaDarklightToggle>
       </li>
     </comps>
   </ThingDef>

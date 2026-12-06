@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LampBase">
+    <defName>Rukaya_Lamp</defName>
+    <label>Rukaya standing lamp</label>
+    <!-- 中文：卢卡娅落地灯 -->
+    <description>An electrical Rukaya standing lamp that lights the surrounding area.</description>
+    <!-- 中文翻译：一盏使用电力照亮周围区域的卢卡娅落地灯。 -->
+    <designationCategory>Rukaya_Buildings</designationCategory>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Rukaya/Building/Rukaya_Lamp/Rukaya_Lamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(0.3,0.6,0.3)</volume>
+        <offset>(0,0,-0.1)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Rukaya/Building/Rukaya_Lamp/Rukaya_Lamp_Icon</uiIconPath>
+    <uiIconScale>1.2</uiIconScale>
+    <costList>
+      <Steel>20</Steel>
+    </costList>
+    <statBases>
+      <SellPriceFactor>0.7</SellPriceFactor>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <WorkToBuild>300</WorkToBuild>
+      <Mass>4</Mass>
+    </statBases>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <placeWorkers Inherit="False">
+      <li>PlaceWorker_GlowRadius</li>
+    </placeWorkers>
+    <comps Inherit="False">
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>30</basePowerConsumption>
+        <powerUpgrades>
+          <li>
+            <researchProject>ColoredLights</researchProject>
+            <factor>0.5</factor>
+          </li>
+        </powerUpgrades>
+      </li>
+      <li Class="CompProperties_Styleable" />
+      <li Class="RukayaRace.Buildings.CompProperties_RukayaGlower">
+        <glowRadius>12</glowRadius>
+        <glowColor>(194,228,234,0)</glowColor>
+        <normalGlowColor>(194,228,234,0)</normalGlowColor>
+        <darklightGlowColor>(78,226,229,0)</darklightGlowColor>
+        <colorPickerEnabled>true</colorPickerEnabled>
+        <rukayaDarklightToggle>true</rukayaDarklightToggle>
+      </li>
+    </comps>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <repairEffect>Repair</repairEffect>
+    <selectable>true</selectable>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <uiIconOffset>(0,0)</uiIconOffset>
+    <uiOrder>2990</uiOrder>
+  </ThingDef>
+</Defs>

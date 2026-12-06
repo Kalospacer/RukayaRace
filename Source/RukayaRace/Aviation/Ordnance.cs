@@ -99,21 +99,30 @@ public partial class Aircraft
         if (Heavy)
         {
             // Fixed wings continue moving throughout alignment. Turn inward early,
-            // never let a targeting order cross the player's map safety envelope.
-            Vector3 ahead = realPos + AV.Dir(yaw) * 16;
-            if (!AV.SafeAir(ahead.ToIntVec3(), Map, 16))
-            { FinishTargetAttack(); return; }
+            // never let a targeting order cross the player's map safety envelope (except during flyby entry/exit).
+            if (!flybyActive)
+            {
+                Vector3 ahead = realPos + AV.Dir(yaw) * 16;
+                if (!AV.SafeAir(ahead.ToIntVec3(), Map, 16))
+                { FinishTargetAttack(); return; }
+            }
             yaw = Mathf.MoveTowardsAngle(yaw, desired, 2.4f);
             realPos += AV.Dir(yaw) * (Speed / 60f);
         }
+        else if (flybyActive)
+        {
+            yaw = Mathf.MoveTowardsAngle(yaw, desired, 4f);
+            realPos += AV.Dir(yaw) * (Speed / 60f);
+        }
         else yaw = Mathf.MoveTowardsAngle(yaw, desired, 4f);
-        if (distance < 6 || !Heavy && distance > (attackPhase == AttackPhase.Hover ? 40 : 100)) { FinishTargetAttack(); return; }
+        if (distance < 6 || !Heavy && !flybyActive && distance > (attackPhase == AttackPhase.Hover ? 40 : 100)) { FinishTargetAttack(); return; }
         if (distance <= 100 && Find.TickManager.TicksGame >= nextShot) FireMounted();
         if (shotsRemaining <= 0) FinishTargetAttack();
     }
     private void FinishTargetAttack()
     {
         CancelAttack();
+        if (flybyActive) { BeginFlybyExit(); return; }
         if (raid) { if (Heavy) BeginRaidExit(); else AirRaids.RaidPass(this); }
         else Loiter();
     }

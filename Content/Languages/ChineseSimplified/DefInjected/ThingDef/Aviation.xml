@@ -25,4 +25,5 @@
   <RAV_GroundMissileProjectile.label>空对地导弹</RAV_GroundMissileProjectile.label>
   <RAV_ActiveMatterMissileProjectile.label>活性物质导弹</RAV_ActiveMatterMissileProjectile.label>
   <Rukaya_AirborneRaidFlyer.label>空降卢卡娅</Rukaya_AirborneRaidFlyer.label>
+  <Rukaya_AirborneCargoDrop.label>空投物资</Rukaya_AirborneCargoDrop.label>
 </LanguageData>

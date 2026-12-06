@@ -23,10 +23,7 @@
       <bed_showSleeperBody>false</bed_showSleeperBody>
       <bed_pawnDrawOffset>0.08</bed_pawnDrawOffset>
     </building>
-    <researchPrerequisites><li>ComplexFurniture</li></researchPrerequisites>
     <comps>
-      <li Class="CompProperties_AssignableToPawn"><compClass>CompAssignableToPawn_Bed</compClass></li>
-      <li><compClass>CompQuality</compClass></li>
       <li Class="RukayaRace.Buildings.CompProperties_RukayaHangingSleep" />
     </comps>
   </ThingDef>
@@ -54,7 +51,6 @@
     <designationHotKey>Misc1</designationHotKey>
     <designationCategory>Rukaya_Buildings</designationCategory>
     <comps>
-      <li Class="CompProperties_AssignableToPawn"><compClass>CompAssignableToPawn_Bed</compClass></li>
       <li Class="RukayaRace.Buildings.CompProperties_RukayaHangingSleep" />
     </comps>
   </ThingDef>

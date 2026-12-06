@@ -2253,8 +2253,6 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     </weaponTags>
     <comps Inherit="False">
       <li Class="CompProperties_Forbiddable" />
-      <!-- Keep the reloadable ability component at its saved index while removing the inherited duplicate verb owner. -->
-      <li Class="CompProperties" />
       <li Class="CompProperties_Styleable" />
       <li Class="CompProperties_Art">
         <nameMaker>NamerArtWeaponGun</nameMaker>
@@ -2321,8 +2319,6 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     </weaponTags>
     <comps Inherit="False">
       <li Class="CompProperties_Forbiddable" />
-      <!-- Keep the reloadable ability component at its saved index while removing the inherited duplicate verb owner. -->
-      <li Class="CompProperties" />
       <li Class="CompProperties_Styleable" />
       <li Class="CompProperties_Art">
         <nameMaker>NamerArtWeaponGun</nameMaker>
@@ -2389,8 +2385,6 @@ Active matter mode loads arc shock grenades that search farther than the blast i
     </weaponTags>
     <comps Inherit="False">
       <li Class="CompProperties_Forbiddable" />
-      <!-- Keep the reloadable ability component at its saved index while removing the inherited duplicate verb owner. -->
-      <li Class="CompProperties" />
       <li Class="CompProperties_Styleable" />
       <li Class="CompProperties_Art">
         <nameMaker>NamerArtWeaponGun</nameMaker>
@@ -3156,7 +3150,18 @@ Active matter mode loads arc shock grenades that search farther than the blast i
       <li>Ranged</li>
       <li>RangedLight</li>
     </weaponClasses>
-    <comps>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Styleable" />
+      <li Class="CompProperties_Art">
+        <nameMaker>NamerArtWeaponGun</nameMaker>
+        <descriptionMaker>ArtDescription_WeaponGun</descriptionMaker>
+        <minQualityForArtistic>Excellent</minQualityForArtistic>
+      </li>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Biocodable" />
       <li Class="CompProperties_EquippableAbilityReloadable">
         <abilityDef>Rukaya_Prototype_SmokeGrenade</abilityDef>
         <maxCharges>5</maxCharges>

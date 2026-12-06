@@ -33,6 +33,7 @@ public partial class AirportMap : MapComponent
     {
         TickAirDefense();
         TickPendingAirborneTransports();
+        TickPendingFlybys();
         if (Find.TickManager.TicksGame % 250 == 0)
         {
             List<Zone> zones = map.zoneManager.AllZones;
@@ -79,6 +80,7 @@ public partial class AirportMap : MapComponent
     }
     public override void MapRemoved()
     {
+        CleanupPendingFlybysOnMapRemoved();
         if (pendingAirborneTransports == null) return;
         foreach (PendingAirborneTransport entry in pendingAirborneTransports)
         {
@@ -126,6 +128,7 @@ public partial class AirportMap : MapComponent
     public override void ExposeData()
     {
         ExposeAirDefense();
+        ExposePendingFlybys();
         Scribe_Values.Look(ref raidAt, "raidAt", -1); Scribe_Values.Look(ref heavyRaid, "heavyRaid");
         if (Scribe.mode == LoadSaveMode.Saving) impacts.RemoveAll(p => p.projectile == null || p.projectile.Destroyed || !p.projectile.Spawned);
         Scribe_Collections.Look(ref impacts, "ravImpactMarkers", LookMode.Deep);

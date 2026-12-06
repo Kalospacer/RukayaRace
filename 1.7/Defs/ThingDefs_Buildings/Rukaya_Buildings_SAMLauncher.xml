@@ -65,11 +65,12 @@
               East 不复用 West 的偏移：底座东向是西向的水平镜像，弹体也要镜像（x 取反、角度取反），
               所以这两个方向各有一份数据；**South 复用了 North 的那一份**（南向已与北向同贴图同朝向）。
 
-       【功能】已接入地对空系统（CompProperties_RukayaSAMLauncher）：
-             敌方的空投式突袭在生成时，只要本图上有一座「就绪」的发射架
-             （已建成、玩家方、无屋顶、燃料够一发），突袭点数就会被压到 30%，
-             并发射一枚可见的拦截弹（Rukaya_SAMLaunchMissile）。
-             燃料用活性物质容器，口径（需求方 2026-10-08 确认）：**1 个容器 = 1 点活性物质**，fuelCapacity = 30 ⇒ 装满需要 **30 个容器**，也只够打一发；打完必须重新装填。（旧口径为 fuelMultiplier 30 ⇒ 1 个容器 = 一枚导弹，已按需求方要求改掉。）
+       【功能】已接入地对空/对地双模式拦截系统（CompProperties_RukayaSAMLauncher）：
+             发射架可在「对空拦截」与「对地打击」之间二选一切换（默认对空）。
+             敌方袭击生成时，本图上所有匹配当前模式且「就绪」的发射架将齐射拦截弹（Rukaya_SAMLaunchMissile）：
+               - 对空模式：拦截空投袭击、空降与机械族集群，每发削减当前剩余点数的 40%（单发上限 1600 点）；
+               - 对地模式：拦截陆路步行袭击，每发削减当前剩余点数的 20%（单发上限 800 点）。
+             燃料用活性物质容器，口径：**1 个容器 = 1 点活性物质**，fuelCapacity = 45 ⇒ 装满需要 **45 个容器**，也只够打一发；打完必须重新装填。
 
        【屋顶限制】placeWorkers 挂原版 PlaceWorker_NotUnderRoof（与迫击炮同款，需求方 2026-10-08 反馈）：
              放置阶段就直接禁止把发射架盖在屋顶下，并给出原版 MustPlaceUnroofed 提示；
@@ -146,10 +147,11 @@
     <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
     <costList>
-      <Steel>380</Steel>
-      <ComponentIndustrial>8</ComponentIndustrial>
-      <ComponentSpacer>2</ComponentSpacer>
-      <Rukaya_ActiveMatterContainer>3</Rukaya_ActiveMatterContainer>
+      <Steel>500</Steel>
+      <Plasteel>60</Plasteel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <ComponentSpacer>4</ComponentSpacer>
+      <Rukaya_ActiveMatterContainer>45</Rukaya_ActiveMatterContainer>
     </costList>
     <building>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
@@ -172,21 +174,21 @@
             <li>Rukaya_ActiveMatterContainer</li>
           </thingDefs>
         </fuelFilter>
-        <fuelCapacity>30</fuelCapacity>
-        <!-- 容量 = 恰好一枚导弹（30 点活性物质）。
-             口径（需求方 2026-10-08 确认）：**1 个活性物质容器 = 1 点** ⇒ 装满 30 点 =
-             **30 个容器 = 一枚导弹**；打完燃料归零，HAULER 必须再送 30 个容器进来才能打第二发。
-             只有燃料 >= 30（满管）时才渲染架上导弹、才允许发射（见 CompRukayaSAMLauncher.Ready/PostDraw）。
-             容器 stackLimit 是 75，所以 30 个容器仍然是一次搬运、一次装填作业。 -->
+        <fuelCapacity>45</fuelCapacity>
+        <!-- 容量 = 恰好一枚导弹（45 点活性物质）。
+             口径：**1 个活性物质容器 = 1 点** ⇒ 装满 45 点 =
+             **45 个容器 = 一枚导弹**；打完燃料归零，HAULER 必须再送 45 个容器进来才能打第二发。
+             只有燃料 >= 45（满管）时才渲染架上导弹、才允许发射（见 CompRukayaSAMLauncher.Ready/PostDraw）。
+             容器 stackLimit 是 75，所以 45 个容器仍然是一次搬运、一次装填作业。 -->
         <fuelMultiplier>1</fuelMultiplier>
-        <!-- 折算率：1 个容器 = 1 点燃料。改回 30 就恢复"1 个容器 = 一枚导弹"的旧口径。 -->
+        <!-- 折算率：1 个容器 = 1 点燃料。 -->
         <initialFuelPercent>1</initialFuelPercent>
-        <!-- 建成即带着一枚整装拦截弹，呼应「导轨内始终备有可立即起竖的拦截弹」。 -->
+        <!-- 建成即带着一枚整装拦截弹（建造成本已包含 45 个活性物质容器）。 -->
         <autoRefuelPercent>0.5</autoRefuelPercent>
-        <!-- 打完（0/30）立即自动申请装填；低于半管（15 点）也会申请补满 30 点。
+        <!-- 打完（0/45）立即自动申请装填；低于半管也会申请补满 45 点。
              补满后又是一枚整装拦截弹，与「满管才渲染、满管才可发射」的口径一致。 -->
         <showFuelGizmo>true</showFuelGizmo>
-        <minimumFueledThreshold>30</minimumFueledThreshold>
+        <minimumFueledThreshold>45</minimumFueledThreshold>
         <!-- 低于一枚导弹的量就直接报缺料，避免"有燃料但打不出去"。 -->
         <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
         <fuelIconPath>Rukaya/UI/Rukaya_RequireActiveMatter</fuelIconPath>
@@ -215,15 +217,15 @@
              南北两向固定 0（弹体落在垂直轴线上），因此没有对应字段。
              注意这只是**架上的摆放角**：发射后飞行贴图的朝向由代码从飞行方向算出（西 -65.2° / 东 +65.2°），
              两者相差约 10°，属"导轨仰角 ≠ 发射方位"的正常表现。 -->
-        <fuelPerMissile>30</fuelPerMissile>
-        <!-- 一枚导弹 = 30 点燃料 = 30 个活性物质容器（fuelMultiplier 1）。
+        <fuelPerMissile>45</fuelPerMissile>
+        <!-- 一枚导弹 = 45 点燃料 = 45 个活性物质容器（fuelMultiplier 1）。
              与 fuelCapacity 相等 ⇒ 一次装填只打一发；也正因为相等，Ready 与 PostDraw
              的 ">= fuelPerMissile" 判定等价于"必须满管"。 -->
       </li>
     </comps>
     <statBases>
       <SellPriceFactor>0.7</SellPriceFactor>
-      <MarketValue>1900</MarketValue>
+      <MarketValue>3200</MarketValue>
       <Mass>100</Mass>
       <MaxHitPoints>600</MaxHitPoints>
       <WorkToBuild>6000</WorkToBuild>

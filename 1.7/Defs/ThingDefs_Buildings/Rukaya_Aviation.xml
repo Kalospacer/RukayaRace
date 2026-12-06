@@ -18,8 +18,8 @@
     <researchPrerequisites><li>Rukaya_Weapon_III</li></researchPrerequisites>
     <placeWorkers><li>RukayaAviation.PlaceWorker_Aircraft</li></placeWorkers>
     <building><isEdifice>false</isEdifice><ai_combatDangerous>true</ai_combatDangerous></building>
-    <inspectorTabs><li>ITab_ContentsTransporter</li></inspectorTabs>
-    <statBases><MaxHitPoints>1600</MaxHitPoints><WorkToBuild>6000</WorkToBuild><Flammability>0</Flammability><Mass>1000</Mass></statBases>
+    <inspectorTabs><li>RukayaAviation.ITab_AircraftContents</li></inspectorTabs>
+    <statBases><MaxHitPoints>1600</MaxHitPoints><WorkToBuild>6000</WorkToBuild><Flammability>0</Flammability><Mass>1000</Mass><ArmorRating_Sharp>0.65</ArmorRating_Sharp><ArmorRating_Blunt>0.55</ArmorRating_Blunt><ArmorRating_Heat>0.50</ArmorRating_Heat></statBases>
     <costList><Steel>500</Steel><ComponentIndustrial>20</ComponentIndustrial></costList>
   </ThingDef>
   <ThingDef ParentName="RAV_AircraftBase">
@@ -190,7 +190,7 @@
   <WorldObjectDef>
     <defName>RAV_Flight</defName><label>aircraft flight</label>
     <!-- 中文：飞机航班 -->
-    <worldObjectClass>RukayaAviation.WorldFlight</worldObjectClass><texture>Rukaya/Aviation/Mig31</texture><expandingIcon>true</expandingIcon><expandingIconTexture>Rukaya/Aviation/Mig31</expandingIconTexture><selectable>true</selectable><canHaveFaction>true</canHaveFaction><useDynamicDrawer>true</useDynamicDrawer>
+    <worldObjectClass>RukayaAviation.WorldFlight</worldObjectClass><texture>Rukaya/Aviation/Mig31</texture><expandingIcon>true</expandingIcon><expandingIconTexture>Rukaya/Aviation/Mig31</expandingIconTexture><expandingIconDrawSize>1.55</expandingIconDrawSize><rotateGraphicWhenTraveling>true</rotateGraphicWhenTraveling><selectable>true</selectable><canHaveFaction>true</canHaveFaction><useDynamicDrawer>true</useDynamicDrawer>
   </WorldObjectDef>
   <!-- 兼容旧存档已生成的地图；新航班不再创建此世界对象。 -->
   <WorldObjectDef>

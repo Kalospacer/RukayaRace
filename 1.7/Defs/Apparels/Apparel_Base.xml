@@ -33,12 +33,6 @@
     <tickerType>Never</tickerType>
     <burnableByRecipe>true</burnableByRecipe>
     <smeltable>true</smeltable>
-    <comps>
-      <li Class="CompProperties_Forbiddable" />
-      <li>
-        <compClass>CompColorable</compClass>
-      </li>
-    </comps>
   </ThingDef>
 
 

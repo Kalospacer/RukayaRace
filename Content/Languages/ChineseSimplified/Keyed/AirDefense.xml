@@ -3,4 +3,13 @@
   <RAV_AirRaidDrivenOff>{0}受到持续地面火力压制，正在撤离。</RAV_AirRaidDrivenOff>
   <RAV_PreEntryInterceptTitle>敌机已被拦截</RAV_PreEntryInterceptTitle>
   <RAV_PreEntryInterceptBody>重型地对空导弹在敌机发动进攻前将其击落。本次空袭已被阻止。</RAV_PreEntryInterceptBody>
+  <Rukaya_SAMMode_AntiAir_Label>模式：对空拦截</Rukaya_SAMMode_AntiAir_Label>
+  <Rukaya_SAMMode_AntiAir_Desc>拦截敌方空投突袭、空降袭击、机械族集群与敌方战机。每枚导弹最多削减 40% 袭击点数（单发上限 1600 点）。点击切换为对地打击模式。</Rukaya_SAMMode_AntiAir_Desc>
+  <Rukaya_SAMMode_AntiSurface_Label>模式：对地打击</Rukaya_SAMMode_AntiSurface_Label>
+  <Rukaya_SAMMode_AntiSurface_Desc>对来袭的敌方陆路部队实施远距提前打击。每枚导弹最多削减 20% 袭击点数（单发上限 800 点）。点击切换为对空拦截模式。</Rukaya_SAMMode_AntiSurface_Desc>
+  <Rukaya_SAMMode_Inspect>拦截模式：{0}</Rukaya_SAMMode_Inspect>
+  <Rukaya_SAMMode_AntiAir_Short>对空拦截</Rukaya_SAMMode_AntiAir_Short>
+  <Rukaya_SAMMode_AntiSurface_Short>对地打击</Rukaya_SAMMode_AntiSurface_Short>
+  <Rukaya_SAMIntercept_AntiAir_Msg>防空导弹提前击落了部分敌军</Rukaya_SAMIntercept_AntiAir_Msg>
+  <Rukaya_SAMIntercept_AntiSurface_Msg>防空导弹摧毁了途中的部分敌军</Rukaya_SAMIntercept_AntiSurface_Msg>
 </LanguageData>

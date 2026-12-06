@@ -6,17 +6,46 @@ using Verse.Sound;
 
 namespace RukayaRace.AirDefense
 {
+    public enum RukayaSAMMode
+    {
+        AntiAir = 0,
+        AntiSurface = 1
+    }
+
+    [StaticConstructorOnStartup]
+    internal static class RukayaSAMModeIcons
+    {
+        public static readonly Texture2D AntiAir = ContentFinder<Texture2D>.Get("Rukaya/UI/Rukaya_SAM_AntiAir");
+        public static readonly Texture2D AntiSurface = ContentFinder<Texture2D>.Get("Rukaya/UI/Rukaya_SAM_AntiSurface");
+    }
+
     public class CompRukayaSAMLauncher : ThingComp
     {
+        private const int ModeGizmoGroupKey = 847291503;
+
         private CompRefuelable cachedRefuelable;
+        private RukayaSAMMode mode = RukayaSAMMode.AntiAir;
+
         private CompRefuelable Refuelable => cachedRefuelable ??= parent.GetComp<CompRefuelable>();
 
         public CompProperties_RukayaSAMLauncher Props => (CompProperties_RukayaSAMLauncher)props;
+
+        public RukayaSAMMode Mode
+        {
+            get => mode;
+            set => mode = value;
+        }
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
             cachedRefuelable = parent.GetComp<CompRefuelable>();
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref mode, "rukayaSAMMode", RukayaSAMMode.AntiAir);
         }
 
         public bool Ready
@@ -31,7 +60,17 @@ namespace RukayaRace.AirDefense
             }
         }
 
+        public bool IsReadyFor(RukayaSAMMode requiredMode)
+        {
+            return mode == requiredMode && Ready;
+        }
+
         public static CompRukayaSAMLauncher FindReady(Map map)
+        {
+            return FindReady(map, RukayaSAMMode.AntiAir);
+        }
+
+        public static CompRukayaSAMLauncher FindReady(Map map, RukayaSAMMode requiredMode)
         {
             if (map == null)
                 return null;
@@ -44,12 +83,64 @@ namespace RukayaRace.AirDefense
                     if (things[i] is ThingWithComps building)
                     {
                         CompRukayaSAMLauncher launcher = building.GetComp<CompRukayaSAMLauncher>();
-                        if (launcher?.Ready == true)
+                        if (launcher?.IsReadyFor(requiredMode) == true)
                             return launcher;
                     }
                 }
             }
             return null;
+        }
+
+        public static List<CompRukayaSAMLauncher> FindAllReady(Map map, RukayaSAMMode requiredMode)
+        {
+            List<CompRukayaSAMLauncher> results = new List<CompRukayaSAMLauncher>();
+            if (map == null)
+                return results;
+            List<ThingDef> defs = RukayaAirDefenseDefCache.SAMLauncherDefs;
+            for (int d = 0; d < defs.Count; d++)
+            {
+                List<Thing> things = map.listerThings.ThingsOfDef(defs[d]);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    if (things[i] is ThingWithComps building)
+                    {
+                        CompRukayaSAMLauncher launcher = building.GetComp<CompRukayaSAMLauncher>();
+                        if (launcher?.IsReadyFor(requiredMode) == true)
+                            results.Add(launcher);
+                    }
+                }
+            }
+            return results;
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo gizmo in base.CompGetGizmosExtra())
+                yield return gizmo;
+
+            if (parent.Faction != Faction.OfPlayer)
+                yield break;
+
+            bool isAntiAir = mode == RukayaSAMMode.AntiAir;
+            yield return new Command_Action
+            {
+                defaultLabel = (isAntiAir ? "Rukaya_SAMMode_AntiAir_Label" : "Rukaya_SAMMode_AntiSurface_Label").Translate(),
+                defaultDesc = (isAntiAir ? "Rukaya_SAMMode_AntiAir_Desc" : "Rukaya_SAMMode_AntiSurface_Desc").Translate(),
+                icon = isAntiAir ? RukayaSAMModeIcons.AntiAir : RukayaSAMModeIcons.AntiSurface,
+                groupKey = ModeGizmoGroupKey,
+                action = () =>
+                {
+                    mode = isAntiAir ? RukayaSAMMode.AntiSurface : RukayaSAMMode.AntiAir;
+                }
+            };
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            string modeLabel = (mode == RukayaSAMMode.AntiAir
+                ? "Rukaya_SAMMode_AntiAir_Short"
+                : "Rukaya_SAMMode_AntiSurface_Short").Translate();
+            return "Rukaya_SAMMode_Inspect".Translate(modeLabel);
         }
 
         public bool TryLaunch()
@@ -93,16 +184,6 @@ namespace RukayaRace.AirDefense
                 + MountedMissileOffset() + Altitudes.AltIncVect;
         }
 
-        /// <summary>
-        /// 架上待发弹贴图中心相对建筑贴图画布中心的额外偏移（数据与换算见
-        /// <see cref="CompProperties_RukayaSAMLauncher.missileOffsetNorth"/>）。
-        /// 没有这段偏移时弹体中心正好落在底座画布中心，与数据给定的位置最多差 1.7 格（≈205px）——
-        /// 这就是需求方 2026-10-08 反馈的"待发弹未对齐"。
-        ///
-        /// **南向与北向共用同一份偏移**：南向贴图已停用（Graphic_Multi 缺 _south 时回退到 north），
-        /// 发射方向对南北两向也本来就都是正北（见 <see cref="LaunchDirection"/>），
-        /// 所以南北两向的贴图 / 摆放位置 / 发射行为必须完全同参（需求方 2026-10-09 指定）。
-        /// </summary>
         private Vector3 MountedMissileOffset()
         {
             if (parent.Rotation == Rot4.North || parent.Rotation == Rot4.South)
@@ -112,11 +193,6 @@ namespace RukayaRace.AirDefense
             return Props.missileOffsetEast;
         }
 
-        /// <summary>
-        /// 架上待发弹的摆放角（度）：0 = 弹头朝北 = 画布上方，正值 = 屏幕顺时针。
-        /// 东西向由美术数据给定（西 -75 / 东 +75）；**南北都返回 0**（弹体落在垂直轴线上，
-        /// 且南向与北向共用同一张贴图，见 <see cref="MountedMissileOffset"/>）。
-        /// </summary>
         private float MountedMissileAngle()
         {
             if (parent.Rotation == Rot4.West)
@@ -126,11 +202,6 @@ namespace RukayaRace.AirDefense
             return 0f;
         }
 
-        /// <summary>
-        /// 飞出去那枚的贴图朝向角：由 <see cref="LaunchDirection"/> 直接算出
-        /// （<c>Atan2(x, z)</c>，0 = 弹头朝北，正值 = 屏幕顺时针），与飞行方向严格一致。
-        /// **不要**把它和架上摆放角（美术数据 ±75°）混用：导轨仰角不等于发射方位。
-        /// </summary>
         private float FlightAngle()
         {
             Vector3 direction = LaunchDirection();

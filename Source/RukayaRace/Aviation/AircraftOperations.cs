@@ -8,12 +8,38 @@ using Verse;
 
 namespace RukayaAviation;
 
+public enum ArrivalMode { Land = 0, Loiter = 1, Flyby = 2 }
+
 public partial class Aircraft
 {
     public PlanetTile returnBaseTile = PlanetTile.Invalid;
     public bool arriveAirborne;
+    public ArrivalMode arrivalMode = ArrivalMode.Land;
     public bool autoReturn = true;
     public int boostTicks;
+
+    public ArrivalMode EffectiveArrivalMode
+    {
+        get => arrivalMode;
+        set { arrivalMode = value; arriveAirborne = value != ArrivalMode.Land; }
+    }
+
+    public void CycleArrivalMode()
+    {
+        EffectiveArrivalMode = arrivalMode switch
+        {
+            ArrivalMode.Land => ArrivalMode.Loiter,
+            ArrivalMode.Loiter => ArrivalMode.Flyby,
+            _ => ArrivalMode.Land
+        };
+    }
+
+    public static string ArrivalModeName(ArrivalMode mode) => mode switch
+    {
+        ArrivalMode.Loiter => "保持飞行",
+        ArrivalMode.Flyby => "掠过攻击",
+        _ => "降落"
+    };
     private int safetyRetryAt;
     private bool trailPositionKnown;
     private Vector3 lastTrailPosition;
@@ -59,8 +85,8 @@ public partial class Aircraft
         }
     }
     public void BoostEngines() => boostTicks = Math.Max(boostTicks, 180);
-    public bool EnginesBoosting => State == FlightState.TakingOff || State == FlightState.Flying && !landingRequested
-        && (boostTicks > 0 || !loitering && routeIndex < route.Count || attackPhase != AttackPhase.None);
+    public bool EnginesBoosting => !IsTransport && (State == FlightState.TakingOff || State == FlightState.Flying && !landingRequested
+        && (boostTicks > 0 || !loitering && routeIndex < route.Count || attackPhase != AttackPhase.None || flybyExiting || worldExiting));
     // Coordinates measured on the 1024px north-facing source textures, not the tail fins.
     public Vector3 AirframePoint(float u, float v) => realPos + Quaternion.AngleAxis(yaw, Vector3.up)
         * new Vector3((u - 0.5f) * def.graphicData.drawSize.x, 0, (0.5f - v) * def.graphicData.drawSize.y);
@@ -69,7 +95,7 @@ public partial class Aircraft
         : Heavy ? AirframePoint(side < 0 ? 474f / 1024 : 550f / 1024, 989f / 1024) : AirframePoint(0.5f, 799f / 1024);
     private void EmitEngineExhaust()
     {
-        if (!EnginesBoosting) return;
+        if (IsTransport || !EnginesBoosting) return;
         FleckDef jetDef = cachedEngineJetDef ??= DefDatabase<FleckDef>.GetNamed("RAV_EngineJet");
         float pulse = 1 + 0.08f * Mathf.Sin(Find.TickManager.TicksGame * 1.9f);
         float[] sides = Heavy ? HeavyExhaustSides : LightExhaustSides;
@@ -169,23 +195,21 @@ public partial class Aircraft
     {
         if (State != FlightState.Flying || !Spawned) return false;
         Map source = returnBaseTile.Valid ? Current.Game.FindMap(returnBaseTile) : homePad?.Map;
-        if (source == null || source == Map) { RequestLanding(); return landingRequested; }
+        if (source == null || source == Map) { RequestLanding(); return landingRequested || pendingLanding; }
         int distance = Mathf.CeilToInt(Find.WorldGrid.ApproxDistanceInTiles(Map.Tile, source.Tile));
         if (distance > Range || fuel < WorldFlight.FuelCost(this, distance) + 2) { AV.Say("返航燃料不足。"); return false; }
-        CancelAttack(); landingRequested = false; ReleaseReservations(); BoostEngines();
-        arriveAirborne = false;
-        worldDestination = source.Tile; worldDeparture = true;
-        // Already airborne: a departure runway at the visited map is unnecessary.
-        WorldFlight.Depart(this); return !Spawned;
+        BeginWorldExit(source.Tile, forceLand: true);
+        Messages.Message($"{LabelCap}正在飞离空域并返回出发地。", this, MessageTypeDefOf.NeutralEvent, false);
+        return true;
     }
     private bool TickFlightSafety()
     {
-        if (!autoReturn || raid || Faction != Faction.OfPlayer || State != FlightState.Flying || worldDeparture || landingRequested || Find.TickManager.TicksGame < safetyRetryAt) return false;
+        if (!autoReturn || raid || Faction != Faction.OfPlayer || State != FlightState.Flying || worldDeparture || worldExiting || flybyExiting || landingRequested || Find.TickManager.TicksGame < safetyRetryAt) return false;
         if (fuel > Mathf.Max(MaxFuel * 0.1f, ReturnFuelRequired + 8)) return false;
         safetyRetryAt = Find.TickManager.TicksGame + 300;
         if (WorldFlight.FindArrival(Map, this, out _, out _))
         {
-            RequestLanding();
+            RequestLanding(silent: true);
             if (landingRequested) { Messages.Message("燃料偏低，正在降落。", this, MessageTypeDefOf.CautionInput); return false; }
         }
         if (returnBaseTile.Valid && returnBaseTile != Map.Tile && ReturnToBase())
@@ -195,7 +219,16 @@ public partial class Aircraft
     private void ExposeOperations()
     {
         Scribe_Values.Look(ref returnBaseTile, "ravReturnBaseTile", PlanetTile.Invalid);
-        Scribe_Values.Look(ref arriveAirborne, "ravArriveAirborne"); Scribe_Values.Look(ref autoReturn, "ravAutoReturn", true);
+        Scribe_Values.Look(ref arriveAirborne, "ravArriveAirborne");
+        Scribe_Values.Look(ref arrivalMode, "ravArrivalMode", (ArrivalMode)(-1));
+        if (Scribe.mode == LoadSaveMode.LoadingVars && (int)arrivalMode < 0)
+            arrivalMode = arriveAirborne ? ArrivalMode.Loiter : ArrivalMode.Land;
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            if ((int)arrivalMode < 0) arrivalMode = arriveAirborne ? ArrivalMode.Loiter : ArrivalMode.Land;
+            arriveAirborne = arrivalMode != ArrivalMode.Land;
+        }
+        Scribe_Values.Look(ref autoReturn, "ravAutoReturn", true);
         Scribe_Values.Look(ref boostTicks, "ravBoostTicks");
     }
 }

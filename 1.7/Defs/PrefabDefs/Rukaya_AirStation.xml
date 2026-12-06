@@ -227,21 +227,21 @@
         </positions>
         <stuff>WoodLog</stuff>
       </Rukaya_HangingBed>
-      <WallLamp>
+      <Rukaya_WallLight>
         <positions>
           <li>(11,0,17)</li>
           <li>(7,0,26)</li>
         </positions>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Clockwise</relativeRotation>
         <positions>
           <li>(23,0,11)</li>
           <li>(33,0,14)</li>
           <li>(38,0,19)</li>
         </positions>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Opposite</relativeRotation>
         <positions>
           <li>(10,0,9)</li>
@@ -249,14 +249,14 @@
           <li>(17,0,13)</li>
           <li>(23,0,13)</li>
         </positions>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Counterclockwise</relativeRotation>
         <positions>
           <li>(1,0,20)</li>
           <li>(6,0,21)</li>
         </positions>
-      </WallLamp>
+      </Rukaya_WallLight>
       <Rukaya_MachineCannonSentry>
         <positions>
           <li>(37,0,8)</li>
@@ -643,10 +643,10 @@
         </positions>
         <stuff>WoodLog</stuff>
       </Rukaya_HangingBed>
-      <WallLamp>
+      <Rukaya_WallLight>
         <position>(36,0,28)</position>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Clockwise</relativeRotation>
         <positions>
           <li>(15,0,10)</li>
@@ -654,8 +654,8 @@
           <li>(38,0,19)</li>
           <li>(43,0,21)</li>
         </positions>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Opposite</relativeRotation>
         <positions>
           <li>(39,0,7)</li>
@@ -663,11 +663,11 @@
           <li>(15,0,14)</li>
           <li>(11,0,20)</li>
         </positions>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Counterclockwise</relativeRotation>
         <position>(5,0,26)</position>
-      </WallLamp>
+      </Rukaya_WallLight>
       <Rukaya_MachineCannonSentry>
         <positions>
           <li>(12,0,2)</li>
@@ -1067,18 +1067,18 @@
         </positions>
         <stuff>WoodLog</stuff>
       </Rukaya_HangingBed>
-      <WallLamp>
+      <Rukaya_WallLight>
         <positions>
           <li>(16,0,26)</li>
           <li>(19,0,29)</li>
           <li>(23,0,29)</li>
         </positions>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Clockwise</relativeRotation>
         <position>(8,0,26)</position>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Opposite</relativeRotation>
         <positions>
           <li>(30,0,12)</li>
@@ -1088,7 +1088,7 @@
           <li>(18,0,22)</li>
           <li>(26,0,24)</li>
         </positions>
-      </WallLamp>
+      </Rukaya_WallLight>
       <Rukaya_MachineCannonSentry>
         <positions>
           <li>(42,0,14)</li>
@@ -1450,14 +1450,14 @@
         </positions>
         <stuff>WoodLog</stuff>
       </Rukaya_HangingBed>
-      <WallLamp>
+      <Rukaya_WallLight>
         <positions>
           <li>(12,0,23)</li>
           <li>(15,0,24)</li>
           <li>(16,0,28)</li>
         </positions>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Opposite</relativeRotation>
         <positions>
           <li>(19,0,11)</li>
@@ -1468,11 +1468,11 @@
           <li>(20,0,30)</li>
           <li>(4,0,31)</li>
         </positions>
-      </WallLamp>
-      <WallLamp>
+      </Rukaya_WallLight>
+      <Rukaya_WallLight>
         <relativeRotation>Counterclockwise</relativeRotation>
         <position>(7,0,21)</position>
-      </WallLamp>
+      </Rukaya_WallLight>
       <Rukaya_MachineCannonSentry>
         <positions>
           <li>(27,0,2)</li>
